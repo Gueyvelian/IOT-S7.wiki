@@ -60,3 +60,24 @@ Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaq
 Ci-dessous, nous pouvons voir le montage intermédiaire (les leds ne sont pas encore connecter mais cela permet de visualiser le montage effectué): 
 
 <img src="https://media.discordapp.net/attachments/1417201872288088106/1441457471808999474/IMG_20251121_165641.jpg?ex=6921dd62&is=69208be2&hm=fdaa5279f912cdef69d6d3a4b71b24a42b6efbc998f5528a3490b8faf545873d&=&format=webp&width=788&height=1050" alt="" width="450" height="600">
+
+# Node-Red et c'est fonctionnalité
+Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2-BPM. Grace à c'est donné nous pouvons faire différentes actions. 
+Afin de pouvoir exploité les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 derniere valeur transmise. Au fur et a mesure du temps, la moyenne se met a jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçu En effet, nous avons pu afficher des "jauge" (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-120 bpm) et le rouge (120 bpm et plus). 
+Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grace a cela, nous avons pu comparer la performance et les différence d'utilisation des deux capteurs.
+
+## Différence des résultats entre 2 Capteurs
+
+Lorsqu'on compare les résultats garce au node-red, nous pouvons voir que l'ECG à tendance à avoir un signal un peu plus faible qui peut etre du au movais placement des patch. Cela ce traduit par des BPM/min transmit plus bas.
+Le deuxième capteur n'a pas se défaut. De plus, cela arrive au deux capteur de ne pas toujours réceptionné les données.
+Cependant, même si le premier capteur à tendance à avoir un signal un peut plus faible, nous avons put voir grace au graphique des 2 courbes, que les deux courbes se suive se qui signifie que les deux capteurs fonctionnes.
+
+## Différence d'utilisation
+
+Pour le capteur SPO2-BPM, son utilisation est assez simple. en effet, il sufi de posé son doigt dessus, si nous l'enlevont il transmet comme signal -1. (Sur node-red nous avons fait en sorte que le message transmis dans se cas la soit 0 pour une cohérence des donné plus optimal.)
+
+Pour le capteur ECG-BPM, son utilisation est plus complexe. En effet, comme vu au début de ce wiki, ce capteur s’utilise en placent des patch sur le corps. Le problème est que la mise en place reste approximative étant donné les endroit des patch. De plus, les patchs ont tendance a ne plus adhérer au bout de 5 utilisation se qui rends sont utilisation plus complexe que le SPO2/BPM.
+
+# Utilisation optimal pour le home trainer
+
+Dans le projet de home trainer, nous pensons qui serait plus simple d'utilisation le capteur SPO2-BPM. En effet se capteur evite les donné qui peuvent etre un peu basse a cause du movais placement de ce dernier. De plus, il est assez simple d'utilisation contrairement a l'ECG-BPM qui nous lit a la machine le temps de l'utilisation.
