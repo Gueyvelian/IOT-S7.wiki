@@ -70,9 +70,11 @@ Les branchements avec l'arduino
 
 ### Liste des composants adjassant:
 
-* Bouton X 1
-* Résistances X 3
-* led X 3 
+* Bouton x 1
+* Résistances x 3
+* led x 3 
+
+![alt](<img width="302" height="399" alt="IOT - matériel nécéssaire - resi 500" src="https://github.com/user-attachments/assets/6235dd5c-f6ad-4483-b67d-f9489d2d3dba" />)
 
 Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
 Ci-dessous, nous pouvons voir le montage intermédiaire (les leds ne sont pas encore connecter mais cela permet de visualiser le montage effectué): 
