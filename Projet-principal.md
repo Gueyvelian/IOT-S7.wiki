@@ -2,13 +2,17 @@
 
 ## Contenue des composent générique: introduction
 
-Dans ce TP nous avons utilisé un oxymètre de poul/capteur cardiaque et un capeur cardiaque (ECG) qui est sencé etre plus préci. nous verrons par la suite les avantage et utilité de chacun et pour finir nous verrons quel composant et utilisable ou non dans notre projet de home Trainer.
+Dans ce TP nous avons utilisé un oxymètre de poul/capteur cardiaque et un capeur cardiaque (ECG). A l'aide de node-RED et de MQTT nous avons pu créé un dashbord qui nous permets de mieux visualiser les résultats obtenu de ces 2 capteurs. Grace à cela nous avaons pu les compârer.
+
+
 
 /// photo du circuit intégralle a metre ici
 
 ## Aperçu: 
 
-Ci-dessous nous pouvons retrouver un shémat nous montrant le montage descriptif de ce projet:
+Grace a existance d'une application Node-RED qui contrôle les sorties des led et reçoit les lectures des capteurs de l’cardiaque/ECG/bouton via le protocole de communication MQTT. L’application Node-RED fonctionne sur un Raspberry Pi.
+
+Ci-dessous nous pouvons retrouver un schéma nous montrant le montage descriptif de ce projet:
 
 // photo du montage final
 
@@ -16,7 +20,36 @@ Ci-dessous nous pouvons retrouver un shémat nous montrant le montage descriptif
 
 Afin de réaliser se projet, il est nécessaire d'installer node-RED, mqqt broker ... Pour cela vous pouvez retrouver ci-dessous les liens affin de procéder a leurs installations.
 
+* Vous devriez connaître le Raspberry Pi – [lisez Commencer avec le Raspberry Pi](https://randomnerdtutorials.com/getting-started-with-raspberry-pi/).
+* Vous devriez avoir le système d’exploitation Raspbian installé dans votre Raspberry Pi – [lisez Installer Raspbian Lite, Activer et se connecter avec SSH](https://randomnerdtutorials.com/installing-raspbian-lite-enabling-and-connecting-with-ssh/).
+* Vous devez [installer Node-RED sur votre Pi](https://randomnerdtutorials.com/getting-started-with-node-red-on-raspberry-pi/) et le [tableau de bord Node-RED](https://randomnerdtutorials.com/getting-started-with-node-red-dashboard/).
+* [Apprenez ce qu’est MQTT et comment il fonctionne](https://randomnerdtutorials.com/what-is-mqtt-and-how-it-works/).
+
+Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry Pi et Arduino, nous vous recommandons d’essayer le cours : [Construire un système d’automatisation domestique avec Node-RED, ESP8266 et Arduino](https://randomnerdtutorials.com/build-a-home-automation-system-for-100/).
+
 ## Composants nécessaires :
+
+### Liste des composants basique:
+
+* Bouton x 1
+* Résistances x 3
+* led x 3 
+* Breadboard
+* Fils de démarrage
+
+<img width="302" height="399" alt="IOT - matériel nécéssaire - resi 500" src="https://github.com/user-attachments/assets/f8d43000-d165-43ee-a151-1d146323d809" />
+
+
+Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
+Ci-dessous, nous pouvons voir les montages intermédiaires des branchement des leds/bouton sur l'arduino : 
+
+<img width="489" height="711" alt="IOT - schéma Bouton" src="https://github.com/user-attachments/assets/558ed3d5-94ce-4c3a-ad08-146d26d8c707" />
+
+<img width="511" height="681" alt="IOT - schéma led" src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" />
+
+<img width="503" height="688" alt="IOT - schéma led + bouton" src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" />
+
+<img src="https://media.discordapp.net/attachments/1417201872288088106/1441457471808999474/IMG_20251121_165641.jpg?ex=6921dd62&is=69208be2&hm=fdaa5279f912cdef69d6d3a4b71b24a42b6efbc998f5528a3490b8faf545873d&=&format=webp&width=788&height=1050" alt="" width="450" height="600">
 
 ### Le capteur de SPO2/capteur cardiaque (Gravity Heart rate and Oximeter Sensor V1.0.0 DFROBOT)
 
@@ -44,6 +77,8 @@ Par conséquent:
 
 ### Capteur cardiaque (ECG)
 
+Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il permet principalement de tracé une courbe d'un électrocardiogramme mais nous pouvons extraire de ce dernier les bpm/min.
+
 <img src="https://www.dhm-online.com/4841737-large_default/sparkfun-single-lead-heart-rate-monitor-ad8232.jpg" alt="" width="300" height="300">
 
 * Board Label | Pin Function      | Arduino Connection
@@ -68,25 +103,7 @@ Les branchements avec l'arduino
 
 <img src="https://media.discordapp.net/attachments/1417201872288088106/1441012038414372874/IMG_20251120_095200.jpg?ex=6921900a&is=69203e8a&hm=753bca255a1fe58634889f157ccf667dadaf564b9e50f9ea4361d8883dbceb64&=&format=webp&width=690&height=920" alt="" width="450" height="600">
 
-### Liste des composants adjassant:
 
-* Bouton x 1
-* Résistances x 3
-* led x 3 
-
-<img width="302" height="399" alt="IOT - matériel nécéssaire - resi 500" src="https://github.com/user-attachments/assets/f8d43000-d165-43ee-a151-1d146323d809" />
-
-
-Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
-Ci-dessous, nous pouvons voir les montages intermédiaires des branchement des leds/bouton sur l'arduino : 
-
-<img width="489" height="711" alt="IOT - schéma Bouton" src="https://github.com/user-attachments/assets/558ed3d5-94ce-4c3a-ad08-146d26d8c707" />
-
-<img width="511" height="681" alt="IOT - schéma led" src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" />
-
-<img width="503" height="688" alt="IOT - schéma led + bouton" src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" />
-
-<img src="https://media.discordapp.net/attachments/1417201872288088106/1441457471808999474/IMG_20251121_165641.jpg?ex=6921dd62&is=69208be2&hm=fdaa5279f912cdef69d6d3a4b71b24a42b6efbc998f5528a3490b8faf545873d&=&format=webp&width=788&height=1050" alt="" width="450" height="600">
 ## Schéma du montage final 
 
 // schéma du montage final
@@ -97,6 +114,38 @@ Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2
 Afin de pouvoir exploité les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 derniere valeur transmise. Au fur et a mesure du temps, la moyenne se met a jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçu En effet, nous avons pu afficher des "jauge" (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-120 bpm) et le rouge (120 bpm et plus). 
 Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grace a cela, nous avons pu comparer la performance et les différence d'utilisation des deux capteurs.
 
+### Import de notre node-RED
+
+Avant de créer le flow, vous devez avoir installé dans votre Raspberry Pi :
+
+* [Node-RED](https://randomnerdtutorials.com/getting-started-with-node-red-on-raspberry-pi/)
+* [Tableau de bord Node-RED](https://randomnerdtutorials.com/getting-started-with-node-red-dashboard/)
+* [Courtier Mosquitto](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/)
+
+Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https://github.com/Gueyvelian/IOT-S7.git) et copiez le code fourni.
+
+Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papier.
+
+<img width="523" height="291" alt="image" src="https://github.com/user-attachments/assets/24d7d0ab-5032-4442-a20b-9f5955b345d9" />
+
+Ensuite, collez le code fourni et cliquez sur Importer.
+
+Les nœuds suivants doivent se charger :
+
+// photo
+
+Après avoir effectué des modifications, cliquez sur le bouton Déployer pour enregistrer toutes les modifications.
+
+<img width="138" height="40" alt="image" src="https://github.com/user-attachments/assets/1ec76040-f5c7-4abe-b44f-3e49f9865466" />
+
+Maintenant, votre application Node-RED est prête. Pour accéder à l’interface Node-RED et voir à quoi ressemble votre application, accédez à n’importe quel navigateur de votre réseau local et tapez :
+
+http://Your_RPi_IP_address:1880/ui
+
+Dans la fenetre qui souvre vous pouvez voir le graphe ainsi que les 2 jauges.
+
 ## Explication de portion de code
 
+
+## Démo en vidéo
 
