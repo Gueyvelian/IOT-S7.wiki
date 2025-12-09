@@ -74,7 +74,8 @@ Les branchements avec l'arduino
 * Résistances x 3
 * led x 3 
 
-[text]("C:\Users\gueyvelian.l\Work Folders\Document\2e année\IOT\IOT - matériel nécéssaire - resi 500.png")
+<img width="302" height="399" alt="IOT - matériel nécéssaire - resi 500" src="https://github.com/user-attachments/assets/f8d43000-d165-43ee-a151-1d146323d809" />
+
 
 Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
 Ci-dessous, nous pouvons voir le montage intermédiaire (les leds ne sont pas encore connecter mais cela permet de visualiser le montage effectué): 
