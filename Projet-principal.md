@@ -111,8 +111,22 @@ Les branchements avec l'arduino
 
 ## Node-Red et c'est fonctionnalité
 Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2-BPM. Grace à c'est donné nous pouvons faire différentes actions. 
-Afin de pouvoir exploité les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 derniere valeur transmise. Au fur et a mesure du temps, la moyenne se met a jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçu En effet, nous avons pu afficher des "jauge" (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-120 bpm) et le rouge (120 bpm et plus). 
-Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grace a cela, nous avons pu comparer la performance et les différence d'utilisation des deux capteurs.
+Afin de pouvoir exploité les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 derniere valeur transmise que nous stockons dans un tableau. Au fur et a mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçu. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faites dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG mais dans le code directement. Nous avons decidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions mais aussi afin de voir l'efficacité de node-RED dans c'est cas la. la fonction dans node-RED est :
+
+// photo
+
+De plus, nous avons fait le choix de filtrer les valeurs reçu. Quand les valeurs sont entre 50 et 1 nous ne les prenons pas. Quand la valeurs est 0 ou -1 en fonction du capteur, cela signifi que le capteur ne capte rien. dans c'est cas la nous renvoyons 0.
+
+//photo du filtre
+
+Avec ce système, nous avons affiché des "jauges" (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-140 bpm) et le rouge (140 bpm et plus). 
+Node-RED gere l'activation de ces leds. En effet, quand la valeur de la moenne du bpm/min est dans le vert de la jauge du capteur de pouls, nod-RED envoie comme message "vert" à arduino. Il en est de même pour la led jaune et la rouge. lorsque la jauge indique une valeur se situant dans le jaune, il renvoie "jaune" et lorsqu'elle est dans le rouge, il renvoie "rouge". 
+
+
+// photo code
+
+
+Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grace à cela, nous avons pu comparer la performance et les différence d'utilisation des deux capteurs.
 
 ### Import de notre node-RED
 
