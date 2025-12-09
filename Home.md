@@ -91,20 +91,3 @@ Une courbe est aussi disponible. Cette dernière nous permet de comparer les don
 ## Explication de portion de code
 
 
-// autre page
-## Différence des résultats entre 2 Capteurs
-
-Lorsqu'on compare les résultats garce au node-red, nous pouvons voir que l'ECG à tendance à avoir un signal un peu plus faible qui peut etre du au movais placement des patch. Cela ce traduit par des BPM/min transmit plus bas.
-Le deuxième capteur n'a pas se défaut. De plus, cela arrive au deux capteur de ne pas toujours réceptionné les données.
-Cependant, même si le premier capteur à tendance à avoir un signal un peut plus faible, nous avons put voir grace au graphique des 2 courbes, que les deux courbes se suive se qui signifie que les deux capteurs fonctionnes.
-
-## Différence d'utilisation
-
-Pour le capteur SPO2-BPM, son utilisation est assez simple. en effet, il sufi de posé son doigt dessus, si nous l'enlevont il transmet comme signal -1. (Sur node-red nous avons fait en sorte que le message transmis dans se cas la soit 0 pour une cohérence des donné plus optimal.)
-
-Pour le capteur ECG-BPM, son utilisation est plus complexe. En effet, comme vu au début de ce wiki, ce capteur s’utilise en placent des patch sur le corps. Le problème est que la mise en place reste approximative étant donné les endroit des patch. De plus, les patchs ont tendance a ne plus adhérer au bout de 5 utilisation se qui rends sont utilisation plus complexe que le SPO2/BPM.
-
-# Utilisation optimal pour le home trainer
-
-Dans le projet de home trainer, nous pensons qui serait plus simple d'utilisation le capteur SPO2-BPM. En effet se capteur evite les donné qui peuvent etre un peu basse a cause du movais placement de ce dernier. De plus, il est assez simple d'utilisation contrairement a l'ECG-BPM qui nous lit a la machine le temps de l'utilisation.
-
