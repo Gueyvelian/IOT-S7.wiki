@@ -1,9 +1,8 @@
-# Améliorations
+# Critique du prototipe
 
 # Qu'est-ce qui aurait pu être fait autrement ?
 
 Nous avons fait le choix de faire une moyenne des 5 dernière valeur transmise. Cependant ce choix, masque un peu les divert pics des batement de coeur. En effet, cela evite que les pics incohérent mais cela atténu et rallenti l'apparistion des pics normaux. De plus le fait de faire cette moyenne, la jauge mes plus de temps à afficher la valeur du batement de coeur au debut.
-Nous aurions pu mètre un timeur de 5 seconde et nous aurions fait la moyenne de tout les signaux reçu en enlèvent tout les résultats équivalent à 0. Cela aurai permi une meilleur réactivité au démarrage de la simulation.
 
 ## Quelles sont les limites du système
 
