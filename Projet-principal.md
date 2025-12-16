@@ -801,6 +801,10 @@ Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https:
 
 Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papier.
 
+
+erhifyeroz_yihlizeuryoizeuty
+ouzehrtioauty
+
 <img width="523" height="291" alt="image" src="https://github.com/user-attachments/assets/24d7d0ab-5032-4442-a20b-9f5955b345d9" />
 
 Ensuite, collez le code fourni et cliquez sur Importer.
