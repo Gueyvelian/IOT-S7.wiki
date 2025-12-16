@@ -72,7 +72,7 @@ Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier.
 Le composant et ses branchement:
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7c37ff15-ebe7-4b77-8540-8479379d56d1" alt="Image centrée">
+  <img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="Image centrée">
 </p>
 
 Par conséquent:
