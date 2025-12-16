@@ -12,4 +12,7 @@ Cependant, même si le premier capteur à tendance à avoir un signal un peut pl
 
 Nous pouvons en effet le voir sur cet extrait :
 
-<img width="1905" height="700" alt="ECG plus feible" src="https://github.com/user-attachments/assets/421ef7e4-07dc-47bf-b314-4d7a3aebf288" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/421ef7e4-07dc-47bf-b314-4d7a3aebf288" alt="Image centrée">
+</p>
+
