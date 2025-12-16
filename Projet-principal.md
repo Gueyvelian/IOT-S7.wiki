@@ -44,15 +44,15 @@ Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry P
   <img src="https://github.com/user-attachments/assets/95106f74-9457-4285-b500-13f4884f8348" alt="Image centrée">
 </p>
 
-Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
-Ci-dessous, nous pouvons voir les montages intermédiaires des branchement des leds/bouton sur l'arduino : 
+Nous avons fait le choix d'ajouter des leds pour un suivi des informations cardiaque plus simples, pédagogique et parlant. En effet, lorsque les battements du cœur sont entre inférieurs à 85, la led vert est allumé. Si le battement est entre 85 et 120, la led jaune s'allume. Si le battement du cœur est supérieur à 120 bpm, la led rouge s'allume.
+Ci-dessous, nous pouvons voir les montages intermédiaires des branchements des leds/bouton sur l'arduino : 
 
 <div style="display: flex; gap: 10px;">
   <img src="https://github.com/user-attachments/assets/558ed3d5-94ce-4c3a-ad08-146d26d8c707" alt="Image 1" width="420">
   <img src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" alt="Image 2" width="450">
 </div>
 
-Le shcéma regroupé de c'est deux dernier est :
+Le schéma regroupé de ces deux derniers est :
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" alt="Image centrée">
@@ -60,8 +60,8 @@ Le shcéma regroupé de c'est deux dernier est :
 
 ## Présentation du capteur de SPO2-BPM (Gravity Heart rate and Oximeter Sensor V1.0.0 DFROBOT)
 
-Ce capteur nous fournie une donner sur la SPO2, c'est a dire la proportion de 02 présente dans le sang ainsi que le rythme cardiaque.
-Le composant sans les branchement est le suivant :
+Ce capteur nous fournit une donnée sur la SPO2, c'est-à-dire la proportion de 02 présente dans le sang ainsi que le rythme cardiaque.
+Le composant sans les branchements est le suivant :
 
 <p align="center">
   <img src="https://www.podconsultsbutik.dk/cache/3/4/5/0/6/6/6/gravity-max30102-ppg-heart-rate-and-oximeter-sensor-i2cuart-fit-500x500x75.webp" alt="Image centrée">
@@ -69,8 +69,8 @@ Le composant sans les branchement est le suivant :
 
 ### Schéma
 
-Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
-Le composant et ses branchement:
+Afin de le connecter à l’Arduino, il a fallu le brancher à ce dernier. 
+Le composant et ses branchements :
 
 <p align="center">
   <img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="Image centrée">
@@ -93,15 +93,15 @@ Par conséquent:
 
 ## Capteur cardiaque (ECG)
 
-Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il permet principalement de tracé une courbe d'un électrocardiogramme mais nous pouvons extraire de ce dernier les bpm/min.
+Le capteur ECG transmet des Hertz à l'Arduino, il permet plusieurs choses. Il permet principalement de tracer une courbe d'un électrocardiogramme, mais nous pouvons extraire de ce dernier les bpm/min.
 
 <p align="center">
   <img src="https://www.dhm-online.com/4841737-large_default/sparkfun-single-lead-heart-rate-monitor-ad8232.jpg" alt="Image centrée">
 </p>
 
 ### Schéma
-Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
-Le composant et ses branchement:
+Afin de le connecter à l’Arduino, il a fallu le brancher à ce dernier. 
+Le composant et ses branchements :
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/34bf73b5-192f-4cad-a19e-f1b1a13dd284" alt="Image centrée">
@@ -115,7 +115,7 @@ Le composant et ses branchement:
 * LO+         | Leads-off Detect +| 10
 * SDN         | Shutdown          | Not used
 
-Les branchements avec l'arduino
+Les branchements avec l'arduino :
 <div style="display: flex; gap: 10px;">
   <img src="https://github.com/user-attachments/assets/3860159a-3333-4e5c-bb82-793d07e9ef15" alt="Image 1" width="450">
   <img src="https://github.com/user-attachments/assets/e4d6c142-c93e-4ac1-a8be-9d88e58d854d" alt="Image 2" width="420">
@@ -123,7 +123,7 @@ Les branchements avec l'arduino
 
 [La documentation du capteur présenté ci-dessus](https://learn.sparkfun.com/tutorials/ad8232-heart-rate-monitor-hookup-guide/all)
 
-### Les branchements des composant de santé
+### Les branchements des composants de santé
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/c1db3c9b-6ee1-4f72-a305-6169fe17375a" alt="Image centrée">
@@ -138,7 +138,7 @@ Les branchements avec l'arduino
 
 ### Abonnement aux sujets MQTT
 
-Grace à la commende suivant, nous pouvont nous abonné à un sujet. Ces essenciel afin de communiquer avec le node-red.
+Grâce à la commande suivant, nous pouvons nous abonner à un sujet. Ces essentiel afin de communiquer avec le node-red.
 
 ````html
 client.subscribe("esp32/output");
@@ -149,7 +149,7 @@ Grace à la ligne suivante, le message est envoyer au node-red qui permets à so
 
 // photo code 
 
-En effet, grace à la ligne suivant, nous pouvons récupérer un signal envoyer sur un sujet.
+En effet, grâce à la ligne suivant, nous pouvons récupérer un signal envoyé sur un sujet.
 
 // photo
 
@@ -157,20 +157,21 @@ En effet, grace à la ligne suivant, nous pouvons récupérer un signal envoyer 
 
 ### Les diverses transformation et filtres du signal
 
-Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2-BPM. Grace à c'est donné nous pouvons faire différentes actions. 
-Afin de pouvoir exploité les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 derniere valeur transmise que nous stockons dans un tableau. Au fur et a mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçu. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faites dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG mais dans le code directement. Nous avons decidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions mais aussi afin de voir l'efficacité de node-RED dans c'est cas la. La fonction dans node-RED est :
+Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2-BPM. Grâce à c'est donné, nous pouvons faire différentes actions. 
+Afin de pouvoir exploiter les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 dernières valeurs transmises que nous stockons dans un tableau. Au fur et à mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçue. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faite dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG, mais dans le code directement. Nous avons décidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions, mais aussi afin de voir l'efficacité de node-RED dans c'est cas là. La fonction dans node-RED est :
 
 // photo
 
-De plus, nous avons fait le choix de filtrer les valeurs reçu. Quand les valeurs sont entre 50 et 1 nous ne les prenons pas. Quand la valeurs est 0 ou -1 en fonction du capteur, cela signifi que le capteur ne capte rien. dans c'est cas la nous renvoyons 0.
+De plus, nous avons fait le choix de filtrer les valeurs reçues. Quand les valeurs sont entre 50 et 1, nous ne les prenons pas. Quand la valeur est 0 ou -1 en fonction du capteur, cela signifie que le capteur ne capte rien. Dans, c'est cas la nous renvoyons 0.
 
 //photo du filtre
 
 Avec ce système, nous avons affiché des "jauges" (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-140 bpm) et le rouge (140 bpm et plus). 
-Node-RED gere l'activation de ces leds. En effet, quand la valeur de la moenne du bpm/min est dans le vert de la jauge du capteur de pouls, nod-RED envoie comme message "vert" à arduino. Il en est de même pour la led jaune et la rouge. lorsque la jauge indique une valeur se situant dans le jaune, il renvoie "jaune" et lorsqu'elle est dans le rouge, il renvoie "rouge". 
+Node-RED gère l'activation de ces leds. En effet, quand la valeur de la moyenne du bpm/min est dans le vert de la jauge du capteur de pouls, nod-RED envoie comme message "vert" à arduino. Il en est de même pour la led jaune et la rouge. Lorsque la jauge indique une valeur se situant dans le jaune, il renvoie "jaune" et lorsqu'elle est dans le rouge, il renvoie "rouge". 
 
-
+````html
 // photo code
+````
 
 Sur le board cela nous affiche ceci : 
 
@@ -178,13 +179,13 @@ Sur le board cela nous affiche ceci :
   <img src="https://github.com/user-attachments/assets/64b66d22-5ca5-4bea-9dc2-a2b13213449a" alt="Image centrée">
 </p>
 
-Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grace à cela, nous avons pu comparer la performance et les différence d'utilisation des deux capteurs.
+Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grâce à cela, nous avons pu comparer la performance et les différences d'utilisation des deux capteurs.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fa9bf4b6-7ea7-4265-8b06-ae87d78953da" alt="Image centrée">
 </p>
 
-Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal a node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci ce réinitialise.
+Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal a node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci se réinitialise.
 
 ### Import de notre node-RED
 
