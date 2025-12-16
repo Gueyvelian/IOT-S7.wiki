@@ -37,8 +37,9 @@ Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry P
 * Breadboard
 * Fils de démarrage
 
-<img width="302" height="399" alt="IOT - matériel nécéssaire - resi 500" src="https://github.com/user-attachments/assets/f8d43000-d165-43ee-a151-1d146323d809" />
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f8d43000-d165-43ee-a151-1d146323d809" alt="Image centrée">
+</p>
 
 Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
 Ci-dessous, nous pouvons voir les montages intermédiaires des branchement des leds/bouton sur l'arduino : 
@@ -53,21 +54,26 @@ Le shcéma regroupé de c'est deux dernier est :
 <p align="center">
   <img src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" alt="Image centrée">
 </p>
-<img width="503" height="688" alt="IOT - schéma led + bouton" src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" />
 
-<img src="https://media.discordapp.net/attachments/1417201872288088106/1441457471808999474/IMG_20251121_165641.jpg?ex=6921dd62&is=69208be2&hm=fdaa5279f912cdef69d6d3a4b71b24a42b6efbc998f5528a3490b8faf545873d&=&format=webp&width=788&height=1050" alt="" width="450" height="600">
+<p align="center">
+  <img src="https://media.discordapp.net/attachments/1417201872288088106/1441457471808999474/IMG_20251121_165641.jpg?ex=6921dd62&is=69208be2&hm=fdaa5279f912cdef69d6d3a4b71b24a42b6efbc998f5528a3490b8faf545873d&=&format=webp&width=788&height=1050" alt="Image centrée">
+</p>
 
 ### Le capteur de SPO2/capteur cardiaque (Gravity Heart rate and Oximeter Sensor V1.0.0 DFROBOT)
 
 Ce capteur nous fournie une donner sur la SPO2, c'est a dire la proportion de 02 présente dans le sang ainsi que le rythme cardiaque.
 Le composant sans les branchement est le suivant :
 
-<img src="https://cdn1.botland.store/109008-large_default/gravity-max30102-heart-rate-and-oximeter-sensor-dfrobot-sen0518.jpg" alt="" width="300" height="300">
+<p align="center">
+  <img src="https://cdn1.botland.store/109008-large_default/gravity-max30102-heart-rate-and-oximeter-sensor-dfrobot-sen0518.jpg" alt="Image centrée">
+</p>
 
 Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
 Le composant et ses branchement:
 
-<img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="" width="400" height="400">
+<p align="center">
+  <img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="Image centrée">
+</p>
 
 Par conséquent:
 
@@ -77,7 +83,10 @@ Par conséquent:
 * GRD         | GND
 * VCC         | 5V
 
-<img src="https://media.discordapp.net/attachments/1417201872288088106/1440984222750740491/IMG_20251120_093507.jpg?ex=692024a2&is=691ed322&hm=8de38d53ded39c7dd9e95d5b033d1ba61acd6299a8e53284b5f74db40b46493e&=&format=webp&width=788&height=1050" alt="" width="600" height="600">
+
+<p align="center">
+  <img src="https://media.discordapp.net/attachments/1417201872288088106/1440984222750740491/IMG_20251120_093507.jpg?ex=692024a2&is=691ed322&hm=8de38d53ded39c7dd9e95d5b033d1ba61acd6299a8e53284b5f74db40b46493e&=&format=webp&width=788&height=1050" alt="Image centrée">
+</p>
 
 [La documentation du capteur présenté ci-dessus](https://www.dfrobot.com/product-2529.html)
 
@@ -85,7 +94,9 @@ Par conséquent:
 
 Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il permet principalement de tracé une courbe d'un électrocardiogramme mais nous pouvons extraire de ce dernier les bpm/min.
 
-<img src="https://www.dhm-online.com/4841737-large_default/sparkfun-single-lead-heart-rate-monitor-ad8232.jpg" alt="" width="300" height="300">
+<p align="center">
+  <img src="https://www.dhm-online.com/4841737-large_default/sparkfun-single-lead-heart-rate-monitor-ad8232.jpg" alt="Image centrée">
+</p>
 
 * Board Label | Pin Function      | Arduino Connection
 * GND         | Ground            | GND
