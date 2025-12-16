@@ -2,17 +2,15 @@
 
 ## Contenue des composent générique: introduction
 
-Dans ce TP nous avons utilisé un oxymètre de poul/capteur cardiaque et un capeur cardiaque (ECG). A l'aide de node-RED et de MQTT nous avons pu créé un dashbord qui nous permets de mieux visualiser les résultats obtenu de ces 2 capteurs. Grace à cela nous avaons pu les compârer.
-
-
+Dans ce TP, nous avons utilisé un oxymètre de pouls/capteur cardiaque et un capteur cardiaque (ECG). A l'aide de node-RED et de MQTT nous avons pu créer un dashbord qui nous permets de mieux visualiser les résultats obtenus de ces 2 capteurs. Grâce à cela, nous avons pu les comparer.
 
 /// photo du circuit intégralle a metre ici
 
 ## Aperçu: 
 
-Grace a existance d'une application Node-RED qui contrôle les sorties des led et reçoit les lectures des capteurs de l’cardiaque/ECG/bouton via le protocole de communication MQTT. L’application Node-RED fonctionne sur un Raspberry Pi.
+Grâce à l'existence d'une application Node-RED qui contrôle les sorties des led et reçoit les lectures des capteurs de l’cardiaque/ECG/bouton via le protocole de communication MQTT. L’application Node-RED fonctionne sur un Raspberry Pi.
 
-Ci-dessous nous pouvons retrouver un schéma nous montrant le montage descriptif de ce projet:
+Ci-dessous, nous pouvons retrouver un schéma nous montrant le montage descriptif de ce projet :
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/ee02bdbb-6d6e-40dc-860e-0a163eade913" alt="Image centrée">
