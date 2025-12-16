@@ -128,8 +128,10 @@ Les branchements avec l'arduino
 
 ## Node-Red et c'est fonctionnalité
 
+### Les diverses transformation et filtres du signal
+
 Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2-BPM. Grace à c'est donné nous pouvons faire différentes actions. 
-Afin de pouvoir exploité les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 derniere valeur transmise que nous stockons dans un tableau. Au fur et a mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçu. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faites dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG mais dans le code directement. Nous avons decidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions mais aussi afin de voir l'efficacité de node-RED dans c'est cas la. la fonction dans node-RED est :
+Afin de pouvoir exploité les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 derniere valeur transmise que nous stockons dans un tableau. Au fur et a mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçu. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faites dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG mais dans le code directement. Nous avons decidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions mais aussi afin de voir l'efficacité de node-RED dans c'est cas la. La fonction dans node-RED est :
 
 // photo
 
@@ -143,6 +145,11 @@ Node-RED gere l'activation de ces leds. En effet, quand la valeur de la moenne d
 
 // photo code
 
+Sur le board cela nous affiche ceci : 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/924c500a-d1ef-4490-abf0-08ba36b91c01" alt="Image centrée">
+</p>
 
 Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grace à cela, nous avons pu comparer la performance et les différence d'utilisation des deux capteurs.
 
