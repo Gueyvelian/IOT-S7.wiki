@@ -15,7 +15,7 @@ Grace a existance d'une application Node-RED qui contrôle les sorties des led e
 Ci-dessous nous pouvons retrouver un schéma nous montrant le montage descriptif de ce projet:
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/0ed931e0-0cec-4e07-ba6d-f35519af83a6" alt="Image centrée">
+  <img src="https://github.com/user-attachments/assets/ee02bdbb-6d6e-40dc-860e-0a163eade913" alt="Image centrée">
 </p>
 
 ## Prérequis
