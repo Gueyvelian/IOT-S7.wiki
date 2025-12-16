@@ -43,6 +43,11 @@ Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry P
 Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
 Ci-dessous, nous pouvons voir les montages intermédiaires des branchement des leds/bouton sur l'arduino : 
 
+<div style="display: flex; gap: 10px;">
+  <img src="https://github.com/user-attachments/assets/558ed3d5-94ce-4c3a-ad08-146d26d8c707" alt="Image 1" width="200">
+  <img src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" alt="Image 2" width="200">
+</div>
+
 <img width="489" height="711" alt="IOT - schéma Bouton" src="https://github.com/user-attachments/assets/558ed3d5-94ce-4c3a-ad08-146d26d8c707" />
 
 <img width="511" height="681" alt="IOT - schéma led" src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" />
