@@ -50,6 +50,9 @@ Ci-dessous, nous pouvons voir les montages intermédiaires des branchement des l
 
 Le shcéma regroupé de c'est deux dernier est :
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" alt="Image centrée">
+</p>
 <img width="503" height="688" alt="IOT - schéma led + bouton" src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" />
 
 <img src="https://media.discordapp.net/attachments/1417201872288088106/1441457471808999474/IMG_20251121_165641.jpg?ex=6921dd62&is=69208be2&hm=fdaa5279f912cdef69d6d3a4b71b24a42b6efbc998f5528a3490b8faf545873d&=&format=webp&width=788&height=1050" alt="" width="450" height="600">
