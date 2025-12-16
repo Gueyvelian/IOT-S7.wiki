@@ -48,9 +48,7 @@ Ci-dessous, nous pouvons voir les montages intermédiaires des branchement des l
   <img src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" alt="Image 2" width="450">
 </div>
 
-<img width="489" height="711" alt="IOT - schéma Bouton" src="https://github.com/user-attachments/assets/558ed3d5-94ce-4c3a-ad08-146d26d8c707" />
-
-<img width="511" height="681" alt="IOT - schéma led" src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" />
+Le shcéma regroupé de c'est deux dernier est :
 
 <img width="503" height="688" alt="IOT - schéma led + bouton" src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" />
 
