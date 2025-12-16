@@ -1349,3 +1349,8 @@ void loop()
 
 ## Démo en vidéo
 
+<figure class="video_container">
+ <video CONTROLS="true" Allowfullscreen="true">
+ <source src="">
+ </vidéo>
+</figure>
