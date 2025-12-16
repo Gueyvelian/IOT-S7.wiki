@@ -38,6 +38,7 @@ Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry P
 * led x 3 
 * Breadboard
 * Fils de démarrage
+* Carte arduino Uno
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/95106f74-9457-4285-b500-13f4884f8348" alt="Image centrée">
