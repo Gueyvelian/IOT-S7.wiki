@@ -178,12 +178,6 @@ Une courbe est aussi disponible. Cette dernière nous permet de comparer les don
 
 Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal a node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci ce réinitialise.
 
-Le board ce présente comme suit :
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/7f224362-115f-4942-83e3-d03b2fe6fba8" alt="Image centrée">
-</p>
-
 ### Import de notre node-RED
 
 Avant de créer le flow, vous devez avoir installé dans votre Raspberry Pi :
