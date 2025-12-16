@@ -16,3 +16,4 @@ Nous pouvons en effet le voir sur cet extrait :
   <img src="https://github.com/user-attachments/assets/421ef7e4-07dc-47bf-b314-4d7a3aebf288" alt="Image centrée">
 </p>
 
+Sur cet exemple la jauge du capteur de pouls est à 0 car nous avons enlever le doigt du capteur. Si nous observons la courbes nous voyons que la plus par du temps le capteur ECG suit les même variation que le capteur de pouls mais avec un signal plus faible.
