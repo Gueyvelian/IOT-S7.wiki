@@ -97,6 +97,13 @@ Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il pe
   <img src="https://www.dhm-online.com/4841737-large_default/sparkfun-single-lead-heart-rate-monitor-ad8232.jpg" alt="Image centrée">
 </p>
 
+Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
+Le composant et ses branchement:
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/34bf73b5-192f-4cad-a19e-f1b1a13dd284" alt="Image centrée">
+</p>
+
 * Board Label | Pin Function      | Arduino Connection
 * GND         | Ground            | GND
 * 3.3v        | 3.3v Power Supply | 3.3v
@@ -105,15 +112,13 @@ Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il pe
 * LO+         | Leads-off Detect +| 10
 * SDN         | Shutdown          | Not used
 
-
-
-[La documentation du capteur présenté ci-dessus](https://learn.sparkfun.com/tutorials/ad8232-heart-rate-monitor-hookup-guide/all)
-
 Les branchements avec l'arduino
 <div style="display: flex; gap: 10px;">
   <img src="https://github.com/user-attachments/assets/3860159a-3333-4e5c-bb82-793d07e9ef15" alt="Image 1" width="450">
   <img src="https://github.com/user-attachments/assets/e4d6c142-c93e-4ac1-a8be-9d88e58d854d" alt="Image 2" width="420">
 </div>
+
+[La documentation du capteur présenté ci-dessus](https://learn.sparkfun.com/tutorials/ad8232-heart-rate-monitor-hookup-guide/all)
 
 ### Les branchements des composant de santé
 
