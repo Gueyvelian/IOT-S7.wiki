@@ -65,7 +65,7 @@ Ce capteur nous fournie une donner sur la SPO2, c'est a dire la proportion de 02
 Le composant sans les branchement est le suivant :
 
 <p align="center">
-  <img src="![IMG_20251120_093507 (1)](https://github.com/user-attachments/assets/e6287f9a-9f11-4513-a0a9-543028bd5434)" alt="Image centrée">
+  <img src="https://www.podconsultsbutik.dk/cache/3/4/5/0/6/6/6/gravity-max30102-ppg-heart-rate-and-oximeter-sensor-i2cuart-fit-500x500x75.webp" alt="Image centrée">
 </p>
 
 Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
