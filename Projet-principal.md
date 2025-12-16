@@ -18,6 +18,8 @@ Ci-dessous nous pouvons retrouver un schéma nous montrant le montage descriptif
   <img src="https://github.com/user-attachments/assets/ee02bdbb-6d6e-40dc-860e-0a163eade913" alt="Image centrée">
 </p>
 
+l'application node-red ....
+
 ## Prérequis
 
 Afin de réaliser se projet, il est nécessaire d'installer node-RED, mqqt broker ... Pour cela vous pouvez retrouver ci-dessous les liens affin de procéder a leurs installations.
@@ -58,7 +60,7 @@ Le shcéma regroupé de c'est deux dernier est :
   <img src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" alt="Image centrée">
 </p>
 
-### Le capteur de SPO2/capteur cardiaque (Gravity Heart rate and Oximeter Sensor V1.0.0 DFROBOT)
+## Présentation du capteur de SPO2-BPM (Gravity Heart rate and Oximeter Sensor V1.0.0 DFROBOT)
 
 Ce capteur nous fournie une donner sur la SPO2, c'est a dire la proportion de 02 présente dans le sang ainsi que le rythme cardiaque.
 Le composant sans les branchement est le suivant :
@@ -70,6 +72,7 @@ Le composant sans les branchement est le suivant :
 Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
 Le composant et ses branchement:
 
+### Schéma
 <p align="center">
   <img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="Image centrée">
 </p>
@@ -89,7 +92,7 @@ Par conséquent:
 
 [La documentation du capteur présenté ci-dessus](https://www.dfrobot.com/product-2529.html)
 
-### Capteur cardiaque (ECG)
+## Capteur cardiaque (ECG)
 
 Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il permet principalement de tracé une courbe d'un électrocardiogramme mais nous pouvons extraire de ce dernier les bpm/min.
 
@@ -97,6 +100,7 @@ Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il pe
   <img src="https://www.dhm-online.com/4841737-large_default/sparkfun-single-lead-heart-rate-monitor-ad8232.jpg" alt="Image centrée">
 </p>
 
+### Schéma
 Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
 Le composant et ses branchement:
 
