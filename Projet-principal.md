@@ -148,12 +148,22 @@ Node-RED gere l'activation de ces leds. En effet, quand la valeur de la moenne d
 Sur le board cela nous affiche ceci : 
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/924c500a-d1ef-4490-abf0-08ba36b91c01" alt="Image centrée">
+  <img src="https://github.com/user-attachments/assets/64b66d22-5ca5-4bea-9dc2-a2b13213449a" alt="Image centrée">
 </p>
 
 Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grace à cela, nous avons pu comparer la performance et les différence d'utilisation des deux capteurs.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fa9bf4b6-7ea7-4265-8b06-ae87d78953da" alt="Image centrée">
+</p>
+
 Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal a node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci ce réinitialise.
+
+Le board ce présente comme suit :
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7f224362-115f-4942-83e3-d03b2fe6fba8" alt="Image centrée">
+</p>
 
 ### Import de notre node-RED
 
