@@ -85,7 +85,7 @@ Par conséquent:
 
 
 <p align="center">
-  <img src="https://media.discordapp.net/attachments/1417201872288088106/1440984222750740491/IMG_20251120_093507.jpg?ex=692024a2&is=691ed322&hm=8de38d53ded39c7dd9e95d5b033d1ba61acd6299a8e53284b5f74db40b46493e&=&format=webp&width=788&height=1050" alt="Image centrée">
+  <img src="https://github.com/user-attachments/assets/7c37ff15-ebe7-4b77-8540-8479379d56d1" alt="Image centrée">
 </p>
 
 [La documentation du capteur présenté ci-dessus](https://www.dfrobot.com/product-2529.html)
