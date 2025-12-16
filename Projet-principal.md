@@ -65,14 +65,14 @@ Ce capteur nous fournie une donner sur la SPO2, c'est a dire la proportion de 02
 Le composant sans les branchement est le suivant :
 
 <p align="center">
-  <img src="https://cdn1.botland.store/109008-large_default/gravity-max30102-heart-rate-and-oximeter-sensor-dfrobot-sen0518.jpg" alt="Image centrée">
+  <img src="![IMG_20251120_093507 (1)](https://github.com/user-attachments/assets/e6287f9a-9f11-4513-a0a9-543028bd5434)" alt="Image centrée">
 </p>
 
 Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
 Le composant et ses branchement:
 
 <p align="center">
-  <img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="Image centrée">
+  <img src="https://github.com/user-attachments/assets/7c37ff15-ebe7-4b77-8540-8479379d56d1" alt="Image centrée">
 </p>
 
 Par conséquent:
