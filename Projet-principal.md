@@ -171,7 +171,13 @@ Avant de créer le flow, vous devez avoir installé dans votre Raspberry Pi :
 * [Tableau de bord Node-RED](https://randomnerdtutorials.com/getting-started-with-node-red-dashboard/)
 * [Courtier Mosquitto](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/)
 
-Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https://github.com/Gueyvelian/IOT-S7.git) et copiez le code fourni.
+Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https://github.com/Gueyvelian/IOT-S7.git) et copiez le code fourni ou copier collé le code ci-dessous:
+
+```html
+<!-- Ceci est un exemple de code HTML -->
+<div class="container">
+    <h1>Hello World</h1>
+</div>
 
 Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papier.
 
