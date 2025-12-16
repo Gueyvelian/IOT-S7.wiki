@@ -178,6 +178,7 @@ Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https:
 <div class="container">
     <h1>Hello World</h1>
 </div>
+```
 
 Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papier.
 
