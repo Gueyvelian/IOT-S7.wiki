@@ -126,6 +126,24 @@ Les branchements avec l'arduino
 
 // schéma du montage final
 
+## MQTT
+
+### Abonnement aux sujets MQTT
+
+Grace à la commende suivant, nous pouvont nous abonné à un sujet. Ces essenciel afin de communiquer avec le node-red.
+
+````html
+client.subscribe("esp32/output");
+````
+### Publication des messages MQTT
+
+Grace à la ligne suivante, le message est envoyer au node-red qui permets à son tour d'envoyer un signal.
+
+// photo code 
+
+En effet, grace à la ligne suivant, nous pouvons récupérer un signal envoyer sur un sujet.
+
+// photo
 
 ## Node-Red et c'est fonctionnalité
 
@@ -803,6 +821,9 @@ Dans la fenetre qui souvre vous pouvez voir le graphe ainsi que les 2 jauges.
 
 ## Explication de portion de code
 
+Avant de publier les message nous somme obliger de retraité certaine donné. Pour le capteur SPO2-BPM il n'y a pas de traitement suplémentaire. Cependant, pour le capteur ECG-BPM nous somme obliger de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. afin de recevoir une valeur que nous pouvons comparer avec le premiere capteur il faut faire une convertion avant d'envoyer la valeur dans node-red. Pour cela nous avons la fonction suivant:
+
+// maitre le code avec un menu déroulant.
 
 ## Démo en vidéo
 
