@@ -69,10 +69,11 @@ Le composant sans les branchement est le suivant :
   <img src="https://www.podconsultsbutik.dk/cache/3/4/5/0/6/6/6/gravity-max30102-ppg-heart-rate-and-oximeter-sensor-i2cuart-fit-500x500x75.webp" alt="Image centrée">
 </p>
 
+### Schéma
+
 Afin de le connecter a l’Arduino, il a fallut le brancher a ce dernier. 
 Le composant et ses branchement:
 
-### Schéma
 <p align="center">
   <img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="Image centrée">
 </p>
