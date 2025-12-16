@@ -112,13 +112,15 @@ Le capteur ECG transmet des Hertz à l'Arduino il permet plusieurs choses. Il pe
 
 Les branchements avec l'arduino
 <div style="display: flex; gap: 10px;">
-  <img src="https://github.com/user-attachments/assets/3860159a-3333-4e5c-bb82-793d07e9ef15" alt="Image 1" width="420">
-  <img src="https://github.com/user-attachments/assets/e4d6c142-c93e-4ac1-a8be-9d88e58d854d" alt="Image 2" width="450">
+  <img src="https://github.com/user-attachments/assets/3860159a-3333-4e5c-bb82-793d07e9ef15" alt="Image 1" width="450">
+  <img src="https://github.com/user-attachments/assets/e4d6c142-c93e-4ac1-a8be-9d88e58d854d" alt="Image 2" width="420">
 </div>
 
 ### Les branchements des composant de santé
 
-<img src="https://media.discordapp.net/attachments/1417201872288088106/1441012038414372874/IMG_20251120_095200.jpg?ex=6921900a&is=69203e8a&hm=753bca255a1fe58634889f157ccf667dadaf564b9e50f9ea4361d8883dbceb64&=&format=webp&width=690&height=920" alt="" width="450" height="600">
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c1db3c9b-6ee1-4f72-a305-6169fe17375a" alt="Image centrée">
+</p>
 
 
 ## Schéma du montage final 
