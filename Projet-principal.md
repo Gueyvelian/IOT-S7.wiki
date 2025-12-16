@@ -40,7 +40,7 @@ Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry P
 * Fils de démarrage
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/f8d43000-d165-43ee-a151-1d146323d809" alt="Image centrée">
+  <img src="https://github.com/user-attachments/assets/95106f74-9457-4285-b500-13f4884f8348" alt="Image centrée">
 </p>
 
 Nous avons fait le choix d'ajouter des led pour un suivi des information cardiaque plus simple, pédagogique et parlant. En effet, lorsque Les batement du coeur sont entre inferieur a 85 la led vert est allumé. Si le batement est entre 85 et 120, la led jaune s'allume. Si le batement du coeur est supérieur à 120bpm, la led rouge s'allume.
