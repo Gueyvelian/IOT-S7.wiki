@@ -173,7 +173,6 @@ Avant de créer le flow, vous devez avoir installé dans votre Raspberry Pi :
 
 Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https://github.com/Gueyvelian/IOT-S7.git) et copiez le code fourni ou copier collé le code ci-dessous:
 
-```html
 <pre style="max-height: 200px; overflow: auto; background:#f6f8fa; padding:10px;">
 <code>
 [
@@ -779,7 +778,7 @@ Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https:
 </div>
 </code>
 </pre>
-```
+
 
 Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papier.
 
