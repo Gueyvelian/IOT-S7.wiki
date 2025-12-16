@@ -818,8 +818,9 @@ Après avoir effectué des modifications, cliquez sur le bouton Déployer pour e
 <img width="138" height="40" alt="image" src="https://github.com/user-attachments/assets/1ec76040-f5c7-4abe-b44f-3e49f9865466" />
 
 Maintenant, votre application Node-RED est prête. Pour accéder à l’interface Node-RED et voir à quoi ressemble votre application, accédez à n’importe quel navigateur de votre réseau local et tapez :
-
+````html
 http://Your_RPi_IP_address:1880/ui
+````
 
 Dans la fenetre qui s'ouvre vous pouvez voir le graphe ainsi que les 2 jauges. comme suit:
 
