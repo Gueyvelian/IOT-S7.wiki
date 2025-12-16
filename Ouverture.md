@@ -9,5 +9,7 @@ Pour le capteur SPO2-BPM, son utilisation est assez simple. En effet, il sufi de
 
 Pour le capteur ECG-BPM, son utilisation est plus complexe. En effet, comme vu au début dans la parti "projet principal" de ce wiki, ce capteur s’utilise en placent des patchs sur le corps. Le problème est que la mise en place reste approximative étant donné les endroit des patchs.
 
+<img width="600" height="551" alt="body" src="https://github.com/user-attachments/assets/98d5daa5-c505-4dbd-89b2-9b3ed22b7f16" />
+
 
 De plus, les patchs ont tendance a ne plus adhérer au bout de 5 utilisation se qui rends sont utilisation plus complexe que le SPO2/BPM. Afin de pouvoir utilisé se dernier de manière simplifié, il serai intéressant de voir si nous ne pouvons pas avoir un système a installé au poigné. Comme cela : 
