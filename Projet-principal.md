@@ -101,7 +101,6 @@ Par conséquent:
 * GRD         | GND
 * VCC         | 5V
 
-
 <p align="center">
   <img src="https://github.com/user-attachments/assets/7c37ff15-ebe7-4b77-8540-8479379d56d1" alt="Image centrée">
 </p>
@@ -145,7 +144,6 @@ Les branchements avec l'arduino :
 <p align="center">
   <img src="https://github.com/user-attachments/assets/c1db3c9b-6ee1-4f72-a305-6169fe17375a" alt="Image centrée">
 </p>
-
 
 ## Schéma du montage final 
 
@@ -260,7 +258,6 @@ if (msg.payload == -1){
 }
 
 ````
-
 Nous avons fait de même pour le capteur ECG-BPM. En effet, nous avons filtré les donnés reçus. Quand les valeurs sont en dessous de 49, nous ne les prenons pas. Nous renvoyons directement 0. Quand la valeur est supérieure à 50, nous renvoyons la valeur transmise.
 
 ````html
@@ -276,7 +273,6 @@ if(msg.payload < 49)
     return msg;
 }
 ````
-
 Avec ce système, nous avons affiché des "jauges" (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-140 bpm) et le rouge (140 bpm et plus). 
 Node-RED gère l'activation de ces leds. En effet, quand la valeur de la moyenne du bpm/min est dans le vert de la jauge du capteur de pouls, nod-RED envoie comme message "vert" à arduino. Il en est de même pour la led jaune et la rouge. Lorsque la jauge indique une valeur se situant dans le jaune, il renvoie "jaune" et lorsqu'elle est dans le rouge, il renvoie "rouge". 
 
@@ -305,7 +301,6 @@ msg.payload = ledToLight;
 
 return msg;
 ````
-
 Sur le board cela nous affiche ceci : 
 
 <p align="center">
@@ -320,7 +315,9 @@ Une courbe est aussi disponible. Cette dernière nous permet de comparer les don
 
 Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal à node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci se réinitialise.
 
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9050591f-8d37-41e0-b225-d9c0d05c62d9" alt="Image centrée">
+</p>
 
 ````html
 msg.payload = [];
