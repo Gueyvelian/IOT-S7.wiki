@@ -18,7 +18,25 @@ Ci-dessous, nous pouvons retrouver un schéma nous montrant le montage descripti
   <img src="https://github.com/user-attachments/assets/ee02bdbb-6d6e-40dc-860e-0a163eade913" alt="Image centrée">
 </p>
 
-l'application node-red ....
+* L’application Node-RED publie des messages (« red », « yellow» ou "green") dans le sujet : 
+```` html
+*mqtt_led = "homeTrainerCastres/Group1-B/led" 
+````
+Comme nous avons l'abonnement : 
+````html
+mqtt_client.subscribe(mqtt_led);
+````
+ Ainsi, il reçoit le message « red », « yellow» ou "green" pour allumer ou éteindre les LEDs concerné.
+
+* L’SPO2-BPM publie les BPM/min sur le sujet :
+````html
+*mqtt_heartbeat = "homeTrainerCastres/Group1-B/Heartbeat";
+```` 
+Et l'ECG-BPM publie les BPM/min sur le sujet:
+````html
+*mqtt_ecg = "homeTrainerCastres/Group1-B/ECG"; // BPM
+````
+L’application Node-RED est abonnée à ces sujets. Ainsi, il reçoit des relevés de BPM qui sont affichés sur un tableau et deux jaugeurs.
 
 ## Prérequis
 
