@@ -5,7 +5,7 @@
 Dans ce TP, nous avons utilisé un oxymètre de pouls/capteur cardiaque et un capteur cardiaque (ECG). A l'aide de node-RED et de MQTT nous avons pu créer un dashbord qui nous permets de mieux visualiser les résultats obtenus de ces 2 capteurs. Grâce à cela, nous avons pu les comparer.
 
 <p align="center">
-  <img src="<img width="1905" height="745" alt="flux" src="https://github.com/user-attachments/assets/22987476-b502-4125-9366-98baeae07531" />" alt="Image centrée">
+  <img src="https://github.com/user-attachments/assets/22987476-b502-4125-9366-98baeae07531" alt="Image centrée">
 </p>
 
 ## Aperçu: 
