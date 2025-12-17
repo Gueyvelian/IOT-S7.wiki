@@ -898,7 +898,20 @@ Dans la fenêtre qui s'ouvre, vous pouvez voir le graphe ainsi que les 2 jauges.
 ## Explication de portion de code
 
 ### Retraiter des données avant l'envoi
-Avant de publier les messages, nous sommes obligés de retraitée certaine donnée. Pour le capteur SPO2-BPM, il n'y a pas de traitement supplémentaire. Cependant, pour le capteur ECG-BPM, nous sommes obligés de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. Afin de recevoir une valeur que nous pouvons comparer avec le premier capteur, il faut faire une conversion avant d'envoyer la valeur dans node-red. Pour cela, nous avons les fonctions suivantes :
+Avant de publier les messages, nous sommes obligés de retraitée certaine donnée. Pour le capteur SPO2-BPM, il n'y a pas de traitement supplémentaire. 
+En effet, le signal BPM provenant du capteur SPO2-BPM est récupéré dans la boucle loop() avec cette ligne :
+
+````html
+MAX30102.getHeartbeatSPO2();
+````
+
+Cette fonction lit les données du capteur et met à jour la structure interne _sHeartbeatSPO2. Ensuite, le BPM est récupéré avec :
+
+````html
+MAX30102._sHeartbeatSPO2.Heartbeat
+````
+
+Pour le capteur ECG-BPM, nous sommes obligés de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. Afin de recevoir une valeur que nous pouvons comparer avec le premier capteur, il faut faire une conversion avant d'envoyer la valeur dans node-red. Pour cela, nous avons les fonctions suivantes :
 
 
 <details>
