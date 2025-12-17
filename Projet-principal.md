@@ -1091,22 +1091,28 @@ int calculateAverageBPM(int newBPM)
 </pre>
 
 </details>
-Ce code commence par filtrer les valeur abérente grace à c'est deux lignes:
+Ce code commence par filtrer les valeur abérente grace à c'est deux lignes :
+
 ````html
 if (newBPM < 30 || newBPM > 200)
 {
   return currentBPM;
 }
 ````
-Puis la fonction va stocker dans un buffer circulaire les 5 dernières valeurs:
+
+Puis la fonction va stocker dans un buffer circulaire les 5 dernières valeurs :
+
 ````html
 const int BPM_BUFFER_SIZE = 5;
 int bpmBuffer[BPM_BUFFER_SIZE];
 ````
-Puis va calculer la moyenne glissante grace à cette ligne:
+
+Puis va calculer la moyenne glissante grace à cette ligne :
+
 ````html
 return bpmSum / bpmCount;
 ````
+
 Pour résumé, la fonction de moyenne pour le capteur ECG "calculateAverageBPM" prend des BPM instantanés, élimine les valeurs aberrantes et calcule une moyenne glissante sur les derniers battements.
 
 ### Gestion des leds
@@ -1167,6 +1173,7 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
 </details>
 
 Nous pouvons voir que tout les bloc de condition des leds fonctionnent sur le meme pricipe. En effet, si on prends un bpm à 75, node-red envoie le message "green". Nous retrouvons ce message stocké dans la variable "messageTemp". Dans se cas la, la led verte s'allume est les deux autre sont éteainte. Si la valleur de "messageTemp" change, alors la couleur de la led sera celle de la led appeler et les autre seront éteintes. 
+
 ````html
 if (messageTemp == "green")
     {
@@ -1175,6 +1182,7 @@ if (messageTemp == "green")
       digitalWrite(redLedPin, LOW);
     }
 ````
+
 Si la valeur des bpm est 0, aucune leds est allumé car le message transmis par node-red est none.
 
 ## Démo en vidéo
