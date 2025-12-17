@@ -91,7 +91,7 @@ Par conséquent:
 
 [La documentation du capteur présenté ci-dessus](https://www.dfrobot.com/product-2529.html)
 
-## Capteur cardiaque (ECG)
+## Présentation du capteur cardiaque (ECG-BPM)
 
 Le capteur ECG transmet des Hertz à l'Arduino, il permet plusieurs choses. Il permet principalement de tracer une courbe d'un électrocardiogramme, mais nous pouvons extraire de ce dernier les bpm/min.
 
@@ -104,7 +104,7 @@ Afin de le connecter à l’Arduino, il a fallu le brancher à ce dernier.
 Le composant et ses branchements :
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/34bf73b5-192f-4cad-a19e-f1b1a13dd284" alt="Image centrée">
+  <img src="https://github.com/user-attachments/assets/2651e635-887e-40f7-8b34-16f8dbff861c" alt="Image centrée">
 </p>
 
 * Board Label | Pin Function      | Arduino Connection
