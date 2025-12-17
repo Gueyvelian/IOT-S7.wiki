@@ -897,6 +897,7 @@ Dans la fenêtre qui s'ouvre, vous pouvez voir le graphe ainsi que les 2 jauges.
 
 ## Explication de portion de code
 
+### Retraiter des données avant l'envoi
 Avant de publier les messages, nous sommes obligés de retraitée certaine donnée. Pour le capteur SPO2-BPM, il n'y a pas de traitement supplémentaire. Cependant, pour le capteur ECG-BPM, nous sommes obligés de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. Afin de recevoir une valeur que nous pouvons comparer avec le premier capteur, il faut faire une conversion avant d'envoyer la valeur dans node-red. Pour cela, nous avons les fonctions suivantes :
 
 
@@ -905,106 +906,113 @@ Avant de publier les messages, nous sommes obligés de retraitée certaine donn�
 
 <pre style="max-height:200px; overflow:auto;">
 <code>
-........
-
-// Traitement ECG principal
+// ====================== TRAITEMENT ECG PRINCIPAL ======================
 void processECG()
 {
+  // Temps actuel en millisecondes depuis le démarrage du microcontrôleur
   unsigned long currentTime = millis();
 
-  // Échantillonnage rapide (100Hz)
+  // ===== ÉCHANTILLONNAGE DU SIGNAL ECG (100 Hz) =====
+  // On lit le signal ECG toutes les ecgSampleInterval millisecondes
   if (currentTime - lastECGSampleTime >= ecgSampleInterval)
   {
+    // Mise à jour du temps du dernier échantillon
     lastECGSampleTime = currentTime;
 
-    // Lecture et filtrage
+    // ===== LECTURE ET FILTRAGE DU SIGNAL =====
+    // Lecture brute du signal analogique provenant du capteur ECG
     int ecgRaw = analogRead(ecgPin);
+
+    // Filtrage par moyenne mobile pour réduire le bruit
     ecgFiltered = filterECGSignal(ecgRaw);
 
-    // Mise à jour du seuil adaptatif
+    // ===== MISE À JOUR DU SEUIL ADAPTATIF =====
+    // Le seuil s’adapte automatiquement à l’amplitude du signal ECG
     updateThreshold(ecgFiltered);
 
-    // Détection de battement
+    // ===== CALCUL DU TEMPS DEPUIS LE DERNIER BATTEMENT =====
+    // Sert à déterminer la période cardiaque
     unsigned long timeSinceLastBeat = currentTime - lastBeat;
 
-    // Détection de montée (crossing threshold)
+    // ===== DÉTECTION DU DÉBUT D’UN BATTEMENT =====
+    // Détection du passage du signal au-dessus du seuil (front montant)
     if (!beatDetected && ecgFiltered > threshold && ecgPrevious <= threshold)
     {
+      // Vérifie que l’intervalle minimal entre battements est respecté
+      // (évite les faux positifs et le bruit)
       if (timeSinceLastBeat > MIN_BEAT_INTERVAL)
       {
+        // Un battement potentiel est détecté
         beatDetected = true;
+
+        // Initialisation de la valeur du pic
         peakValue = ecgFiltered;
       }
     }
 
-	// Suivre le pic
+    // ===== SUIVI DU PIC ECG =====
     if (beatDetected)
     {
+      // Tant que le signal monte, on met à jour la valeur du pic
       if (ecgFiltered > peakValue)
       {
         peakValue = ecgFiltered;
       }
-      // Détection de descente (fin du pic)
+      // ===== FIN DU PIC (DESCENTE SOUS LE SEUIL) =====
       else if (ecgFiltered < threshold)
       {
-        // Battement confirmé!
+        // Battement confirmé : un cycle ECG complet est détecté
         if (lastBeat > 0 && timeSinceLastBeat < MAX_BEAT_INTERVAL)
         {
+          // Conversion période → BPM
+          // 60000 ms = 1 minute
           int instantBPM = 60000 / timeSinceLastBeat;
+
+          // Calcul du BPM moyen (moyenne glissante)
           currentBPM = calculateAverageBPM(instantBPM);
 
+          // Affichage debug
           Serial.print(">>> BATTEMENT! BPM instant: ");
           Serial.print(instantBPM);
           Serial.print(" | BPM moyen: ");
           Serial.println(currentBPM);
         }
 
+        // Mise à jour du temps du dernier battement détecté
         lastBeat = currentTime;
+
+        // Réinitialisation de l’état de détection
         beatDetected = false;
       }
     }
 
+    // Sauvegarde de la valeur filtrée précédente
+    // Utile pour détecter le franchissement du seuil
     ecgPrevious = ecgFiltered;
   }
 
-  // Publication MQTT toutes les 2 secondes
+  // ===== PUBLICATION MQTT DU BPM =====
+  // Envoi du BPM toutes les ecgPublishInterval millisecondes
   if (currentTime - lastECGPublishTime >= ecgPublishInterval)
   {
     lastECGPublishTime = currentTime;
 
     if (currentBPM > 0)
     {
+      // Conversion du BPM en message MQTT
       String bpmMessage = String(currentBPM);
       mqtt_client.publish(mqtt_ecg, bpmMessage.c_str());
 
+      // Affichage de confirmation
       Serial.print("ECG BPM publié: ");
       Serial.println(currentBPM);
     }
     else
     {
+      // Aucun battement valide détecté pour le moment
       Serial.println("ECG: En attente de battements...");
       Serial.println(0 + " bpm/min");
     }
-  }
-}
-
-.....
-
-
-// ========== LOOP PRINCIPAL ==========
-void loop()
-
-  ....
-
-  // ========== TRAITEMENT ECG ==========
-  processECG();
-
-  // Message de debug toutes les 10s
-  if (currentTime - lastDebugPublishTime >= 10000)
-  {
-    String debugMsg = "Alive " + String(currentTime / 1000) + "s | ECG BPM: " + String(currentBPM);
-    mqtt_client.publish(mqtt_topic1, debugMsg.c_str());
-    lastDebugPublishTime = currentTime;
   }
 }
 </code>
@@ -1012,47 +1020,98 @@ void loop()
 
 </details>
 
-De plus, nous avons fait le choix de faire la moyenne des 5 dernières valeurs pour chaque capteur à un endroit différent. En effet, afin d'observer quelle solution était la plus optimale, nous avons développé ces 2 fonctions à des endroits différents (code / node-red) en fonction d'un capteur. Le capteur SPO2-BPM possède le calcul de ça moyenne dans le node-red, tandis que le calcul de la moyenne du capteur ECG-BPM se situe directement dans le code. Ce calcul est fait grâce au code suivant : 
+La ligne précise qui permet la transformation de Hertz en bpm est:
+
+````html
+int instantBPM = 60000 / timeSinceLastBeat;
+````
+En effet:
+````html
+timeSinceLastBeat = temps entre deux pics ECG (en millisecondes)
+````
+On a, 60 000 ms = 1 minute
+Donc : BPM = 60 000 / période (ms)
+Grace à ça nous faisons la conversion fréquence → BPM. Ensuite, calculateAverageBPM() stabilise la valeur en faisant la moyenne.
+
+### Faire la moyenne des valeurs transmise par le capteur ECG-BPM
+
+Nous avons fait le choix de faire la moyenne des 5 dernières valeurs pour chaque capteur à un endroit différent. En effet, afin d'observer quelle solution était la plus optimale, nous avons développé ces 2 fonctions à des endroits différents (code / node-red) en fonction d'un capteur. Le capteur SPO2-BPM possède le calcul de ça moyenne dans le node-red, tandis que le calcul de la moyenne du capteur ECG-BPM se situe directement dans le code. Ce calcul est fait grâce au code suivant : 
 
 <details>
 <summary>Afficher le code</summary>
 
 <pre style="max-height:200px; overflow:auto;">
 <code>
-........
-
+// ====================== CALCUL DU BPM MOYEN ======================
+// Cette fonction calcule une moyenne glissante des BPM reçus
+// afin de lisser les variations et éliminer le bruit.
 int calculateAverageBPM(int newBPM)
 {
-  // Ignorer les valeurs aberrantes
+  // ===== FILTRAGE DES VALEURS ABERRANTES =====
+  // Ignore les BPM physiologiquement irréalistes
+  // (en dessous de 30 BPM ou au-dessus de 200 BPM)
   if (newBPM < 30 || newBPM > 200)
   {
-    return currentBPM; // Garder la valeur précédente
+    // On conserve le dernier BPM valide calculé
+    return currentBPM;
   }
 
-  // Ajouter au buffer
+  // ===== AJOUT DU BPM DANS LE BUFFER =====
+  // Tant que le buffer n’est pas plein, on ajoute les nouvelles valeurs
   if (bpmCount < BPM_BUFFER_SIZE)
   {
+    // Ajout à la somme totale pour la moyenne
     bpmSum += newBPM;
+
+    // Stockage du BPM dans le buffer circulaire
     bpmBuffer[bpmBufferIndex] = newBPM;
+
+    // Incrément du nombre de valeurs prises en compte
     bpmCount++;
   }
   else
   {
+    // ===== BUFFER PLEIN : MISE À JOUR DE LA MOYENNE =====
+    // Retrait de l’ancienne valeur et ajout de la nouvelle
     bpmSum = bpmSum - bpmBuffer[bpmBufferIndex] + newBPM;
+
+    // Remplacement de l’ancienne valeur par la nouvelle
     bpmBuffer[bpmBufferIndex] = newBPM;
   }
 
+  // ===== MISE À JOUR DE L’INDEX DU BUFFER =====
+  // Permet de parcourir le buffer de manière circulaire
   bpmBufferIndex = (bpmBufferIndex + 1) % BPM_BUFFER_SIZE;
+
+  // ===== CALCUL DE LA MOYENNE =====
+  // Moyenne arithmétique des BPM stockés
   return bpmSum / bpmCount;
 }
-
 </code>
 </pre>
 
 </details>
+Ce code commence par filtrer les valeur abérente grace à c'est deux lignes:
+````html
+if (newBPM < 30 || newBPM > 200)
+{
+  return currentBPM;
+}
+````
+Puis la fonction va stocker dans un buffer circulaire les 5 dernières valeurs:
+````html
+const int BPM_BUFFER_SIZE = 5;
+int bpmBuffer[BPM_BUFFER_SIZE];
+````
+Puis va calculer la moyenne glissante grace à cette ligne:
+````html
+return bpmSum / bpmCount;
+````
+Pour résumé, la fonction de moyenne pour le capteur ECG "calculateAverageBPM" prend des BPM instantanés, élimine les valeurs aberrantes et calcule une moyenne glissante sur les derniers battements.
 
+### Gestion des leds
 
-En parallèle, node-red envoie un signal afin que le code allume des leds. Dans notre code, nous gérons cela grâce à la fonction "mqttCallback(...) que nous pouvons retrouver ci-dessous : 
+Node-red envoie un signal afin que le code allume des leds. Dans notre code, nous gérons cela grâce à la fonction "mqttCallback(...) que nous pouvons retrouver ci-dessous : 
 <details>
 <summary>Afficher le code</summary>
 
@@ -1106,6 +1165,17 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
 </pre>
 
 </details>
+
+Nous pouvons voir que tout les bloc de condition des leds fonctionnent sur le meme pricipe. En effet, si on prends un bpm à 75, node-red envoie le message "green". Nous retrouvons ce message stocké dans la variable "messageTemp". Dans se cas la, la led verte s'allume est les deux autre sont éteainte. Si la valleur de "messageTemp" change, alors la couleur de la led sera celle de la led appeler et les autre seront éteintes. 
+````html
+if (messageTemp == "green")
+    {
+      digitalWrite(greenLedPin, HIGH);
+      digitalWrite(yellowLedPin, LOW);
+      digitalWrite(redLedPin, LOW);
+    }
+````
+Si la valeur des bpm est 0, aucune leds est allumé car le message transmis par node-red est none.
 
 ## Démo en vidéo
 
