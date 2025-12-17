@@ -320,6 +320,8 @@ Une courbe est aussi disponible. Cette dernière nous permet de comparer les don
 
 Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal à node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci se réinitialise.
 
+
+
 ````html
 msg.payload = [];
 return msg;
