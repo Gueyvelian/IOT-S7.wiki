@@ -1155,41 +1155,47 @@ Node-red envoie un signal afin que le code allume des leds. Dans notre code, nou
 
 <pre style="max-height:200px; overflow:auto;">
 <code>
-........
-
 void mqttCallback(char *topic, byte *payload, unsigned int length)
 {
+  // Affiche le topic sur lequel un message MQTT a été reçu
   Serial.print("Message received on topic: ");
   Serial.println(topic);
+
+  // Conversion du payload (tableau de bytes) en String
   Serial.print("Message:");
   String messageTemp;
   for (int i = 0; i < length; i++)
   {
-    messageTemp += (char)payload[i];
+    messageTemp += (char)payload[i]; // chaque byte du payload est ajouté au message
   }
   Serial.println(messageTemp);
   Serial.println("-----------------------");
 
+  // Vérifie si le topic reçu correspond au topic de contrôle des LEDs
   if (String(topic) == String(mqtt_led))
   {
+    // Commande pour allumer la LED verte et éteindre les autres
     if (messageTemp == "green")
     {
       digitalWrite(greenLedPin, HIGH);
       digitalWrite(yellowLedPin, LOW);
       digitalWrite(redLedPin, LOW);
     }
+    // Commande pour allumer la LED jaune et éteindre les autres
     else if (messageTemp == "yellow")
     {
       digitalWrite(yellowLedPin, HIGH);
       digitalWrite(greenLedPin, LOW);
       digitalWrite(redLedPin, LOW);
     }
+    // Commande pour allumer la LED rouge et éteindre les autres
     else if (messageTemp == "red")
     {
       digitalWrite(redLedPin, HIGH);
       digitalWrite(greenLedPin, LOW);
       digitalWrite(yellowLedPin, LOW);
     }
+    // Commande pour éteindre toutes les LEDs
     else if (messageTemp == "none")
     {
       digitalWrite(yellowLedPin, LOW);
@@ -1198,7 +1204,7 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
     }
   }
 }
-.....
+
 </code>
 </pre>
 
