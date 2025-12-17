@@ -52,7 +52,7 @@ Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry P
 
 * Bouton x 1
 * Résistances x 3
-* led x 3 
+* leds x 3 
 * Breadboard
 * Fils de démarrage
 * Carte arduino Uno
@@ -155,20 +155,20 @@ Les branchements avec l'arduino :
 
 ### Abonnement aux sujets MQTT
 
-Tout d'abord nous créons un sujet :
+Tout d'abord, nous créons un sujet :
 
 ````html
 const char *mqtt_heartbeat = "homeTrainerCastres/Group1-B/Heartbeat";
 ````
 
-Grâce à la commande suivant, nous pouvons nous abonner à un sujet. Ces essentiel afin de communiquer avec le node-red.
+Grâce à la commande suivante, nous pouvons nous abonner à un sujet. C'est essentiel afin de communiquer avec le node-red.
 
 ````html
 mqtt_client.subscribe(mqtt_heartbeat);
 ````
 ### Publication des messages MQTT
 
-Grace à la ligne suivante, le message est envoyer au node-red qui permets à son tour d'envoyer un signal.
+Grâce à la ligne suivante, le message est envoyé au node-red qui permets à son tour d'envoyer un signal.
 
 ````html
 ...
@@ -196,7 +196,7 @@ En effet, grâce aux lignes suivantes, nous pouvons récupérer un signal envoy�
 ### Les diverses transformation et filtres du signal
 
 Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2-BPM. Grâce à c'est donné, nous pouvons faire différentes actions. 
-Afin de pouvoir exploiter les donné et les comparé nous avons fait le choix de "lissé" les résultat. Pour cela, nous avons fait une moyenne des 5 dernières valeurs transmises que nous stockons dans un tableau. Au fur et à mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçue. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faite dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG, mais dans le code directement. Nous avons décidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions, mais aussi afin de voir l'efficacité de node-RED dans c'est cas là. La fonction dans node-RED est :
+Afin de pouvoir exploiter les données et les comparer, nous avons fait le choix de "lissé" les résultats. Pour cela, nous avons fait une moyenne des 5 dernières valeurs transmises que nous stockons dans un tableau. Au fur et à mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçue. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faite dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG, mais dans le code directement. Nous avons décidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions, mais aussi afin de voir l'efficacité de node-RED dans c'est cas là. La fonction dans node-RED est :
 
 <details>
 <summary>Afficher le code</summary>
@@ -261,7 +261,7 @@ if (msg.payload == -1){
 
 ````
 
-Nous avons fait de même pour le capteur ECG-BPM. En effet, nous avons filtré les donné reçu. Quand les valeurs sont en dessous de 49, nous ne les prenons pas. Nous renvoyons directement 0. Quand la valeur est supérieur à 50, nous renvoyons la valeur transmise.
+Nous avons fait de même pour le capteur ECG-BPM. En effet, nous avons filtré les donnés reçus. Quand les valeurs sont en dessous de 49, nous ne les prenons pas. Nous renvoyons directement 0. Quand la valeur est supérieure à 50, nous renvoyons la valeur transmise.
 
 ````html
 if(msg.payload > 50)
@@ -318,7 +318,7 @@ Une courbe est aussi disponible. Cette dernière nous permet de comparer les don
   <img src="https://github.com/user-attachments/assets/fa9bf4b6-7ea7-4265-8b06-ae87d78953da" alt="Image centrée">
 </p>
 
-Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal a node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci se réinitialise.
+Il a été mis en place un bouton dans le circuit électrique qui permet d'envoyer un signal à node-RED. Ce dernier sert à envoyer une liste vide au graphique afin que celui-ci se réinitialise.
 
 ````html
 msg.payload = [];
@@ -333,7 +333,7 @@ Avant de créer le flow, vous devez avoir installé dans votre Raspberry Pi :
 * [Tableau de bord Node-RED](https://randomnerdtutorials.com/getting-started-with-node-red-dashboard/)
 * [Courtier Mosquitto](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/)
 
-Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https://github.com/Gueyvelian/IOT-S7.git) et copiez le code fourni ou copier collé le code ci-dessous:
+Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https://github.com/Gueyvelian/IOT-S7.git) et copiez le code fourni ou copier-coller le code ci-dessous :
 
 <details>
 <summary>Afficher le code</summary>
@@ -864,7 +864,7 @@ Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https:
 </details>
 
 
-Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papier.
+Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papiers.
 
 <img width="523" height="291" alt="image" src="https://github.com/user-attachments/assets/24d7d0ab-5032-4442-a20b-9f5955b345d9" />
 
@@ -885,11 +885,12 @@ Après avoir effectué des modifications, cliquez sur le bouton Déployer pour e
 <img width="138" height="40" alt="image" src="https://github.com/user-attachments/assets/1ec76040-f5c7-4abe-b44f-3e49f9865466" />
 
 Maintenant, votre application Node-RED est prête. Pour accéder à l’interface Node-RED et voir à quoi ressemble votre application, accédez à n’importe quel navigateur de votre réseau local et tapez :
+
 ````html
 http://Your_RPi_IP_address:1880/ui
 ````
 
-Dans la fenetre qui s'ouvre vous pouvez voir le graphe ainsi que les 2 jauges. comme suit:
+Dans la fenêtre qui s'ouvre, vous pouvez voir le graphe ainsi que les 2 jauges. Comme suit :
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a55258f2-800a-49ac-9037-e46a72ef2831" alt="Image centrée">
@@ -897,7 +898,7 @@ Dans la fenetre qui s'ouvre vous pouvez voir le graphe ainsi que les 2 jauges. c
 
 ## Explication de portion de code
 
-Avant de publier les message nous somme obliger de retraité certaine donné. Pour le capteur SPO2-BPM il n'y a pas de traitement suplémentaire. Cependant, pour le capteur ECG-BPM nous somme obliger de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. afin de recevoir une valeur que nous pouvons comparer avec le premiere capteur il faut faire une convertion avant d'envoyer la valeur dans node-red. Pour cela nous avons les fonctions suivantes:
+Avant de publier les messages, nous sommes obligés de retraitée certaine donnée. Pour le capteur SPO2-BPM, il n'y a pas de traitement supplémentaire. Cependant, pour le capteur ECG-BPM, nous sommes obligés de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. Afin de recevoir une valeur que nous pouvons comparer avec le premier capteur, il faut faire une conversion avant d'envoyer la valeur dans node-red. Pour cela, nous avons les fonctions suivantes :
 
 
 <details>
@@ -1012,7 +1013,7 @@ void loop()
 
 </details>
 
-De plus, nous avons fait le choix de faire la moyenne des 5 dernières valeur pour chaque capteur a un endroit différent. En effet, affin d'observer quelle solution était la plus obtimal nous avaons développer ces 2 fonction à des endroit différent (code / node-red) en fonction d'un capteru. Le capteur SPO2-BPM possede le calcule de ça moyenne dans le node-red tandis que le calcule de la moyenne du capteur ECG-BPM se situe directement dans le code. Ce calcule est fait grace au code suivant : 
+De plus, nous avons fait le choix de faire la moyenne des 5 dernières valeurs pour chaque capteur à un endroit différent. En effet, afin d'observer quelle solution était la plus optimale, nous avons développé ces 2 fonctions à des endroits différents (code / node-red) en fonction d'un capteur. Le capteur SPO2-BPM possède le calcul de ça moyenne dans le node-red, tandis que le calcul de la moyenne du capteur ECG-BPM se situe directement dans le code. Ce calcul est fait grâce au code suivant : 
 
 <details>
 <summary>Afficher le code</summary>
@@ -1052,7 +1053,7 @@ int calculateAverageBPM(int newBPM)
 </details>
 
 
-En parallele, node-red envoie un signal afin que le code allume des led. Dans notre code nous gérons cela grace a la fonction "mqttCallback(...) que nous pouvons retrouver ci dessous : 
+En parallèle, node-red envoie un signal afin que le code allume des leds. Dans notre code, nous gérons cela grâce à la fonction "mqttCallback(...) que nous pouvons retrouver ci-dessous : 
 <details>
 <summary>Afficher le code</summary>
 
