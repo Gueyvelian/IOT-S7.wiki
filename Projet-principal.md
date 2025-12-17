@@ -880,7 +880,7 @@ Dans la fenetre qui s'ouvre vous pouvez voir le graphe ainsi que les 2 jauges. c
 
 ## Explication de portion de code
 
-Avant de publier les message nous somme obliger de retraité certaine donné. Pour le capteur SPO2-BPM il n'y a pas de traitement suplémentaire. Cependant, pour le capteur ECG-BPM nous somme obliger de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. afin de recevoir une valeur que nous pouvons comparer avec le premiere capteur il faut faire une convertion avant d'envoyer la valeur dans node-red. Pour cela nous avons la fonction suivant:
+Avant de publier les message nous somme obliger de retraité certaine donné. Pour le capteur SPO2-BPM il n'y a pas de traitement suplémentaire. Cependant, pour le capteur ECG-BPM nous somme obliger de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. afin de recevoir une valeur que nous pouvons comparer avec le premiere capteur il faut faire une convertion avant d'envoyer la valeur dans node-red. Pour cela nous avons les fonctions suivantes:
 
 
 <details>
@@ -888,53 +888,7 @@ Avant de publier les message nous somme obliger de retraité certaine donné. Po
 
 <pre style="max-height:200px; overflow:auto;">
 <code>
-....
-
-// MQTT Broker settings
-const char *mqtt_ecg = "homeTrainerCastres/Group1-B/ECG"; // BPM
-....
-
-// ========== FONCTIONS ECG AMÉLIORÉES ==========
-
-// Filtrage du signal (moyenne mobile)
-int filterECGSignal(int rawValue)
-{
-  ecgBuffer[bufferIndex] = rawValue;
-  bufferIndex = (bufferIndex + 1) % BUFFER_SIZE;
-
-  long sum = 0;
-  for (int i = 0; i < BUFFER_SIZE; i++)
-  {
-    sum += ecgBuffer[i];
-  }
-  return sum / BUFFER_SIZE;
-}
-
-// Calcul BPM moyenné
-int calculateAverageBPM(int newBPM)
-{
-  // Ignorer les valeurs aberrantes
-  if (newBPM < 30 || newBPM > 200)
-  {
-    return currentBPM; // Garder la valeur précédente
-  }
-
-  // Ajouter au buffer
-  if (bpmCount < BPM_BUFFER_SIZE)
-  {
-    bpmSum += newBPM;
-    bpmBuffer[bpmBufferIndex] = newBPM;
-    bpmCount++;
-  }
-  else
-  {
-    bpmSum = bpmSum - bpmBuffer[bpmBufferIndex] + newBPM;
-    bpmBuffer[bpmBufferIndex] = newBPM;
-  }
-
-  bpmBufferIndex = (bpmBufferIndex + 1) % BPM_BUFFER_SIZE;
-  return bpmSum / bpmCount;
-}
+........
 
 // Traitement ECG principal
 void processECG()
@@ -966,7 +920,7 @@ void processECG()
       }
     }
 
-    // Suivre le pic
+	// Suivre le pic
     if (beatDetected)
     {
       if (ecgFiltered > peakValue)
@@ -1017,69 +971,15 @@ void processECG()
   }
 }
 
-// ========== SETUP ==========
-void setup()
-{
-  Serial.begin(9600);
-  connectToWiFi();
-  mqtt_client.setServer(mqtt_broker, mqtt_port);
-  mqtt_client.setCallback(mqttCallback);
-  connectToMQTTBroker();
-
-  while (false == MAX30102.begin())
-  {
-    Serial.println("init fail!");
-    delay(1000);
-  }
-  Serial.println("init success!");
-  Serial.println("start measuring...");
-  MAX30102.sensorStartCollect();
-
 .....
 
 
-  // Initialiser les buffers ECG
-  for (int i = 0; i < BUFFER_SIZE; i++)
-  {
-    ecgBuffer[i] = 512;
-  }
-  for (int i = 0; i < BPM_BUFFER_SIZE; i++)
-  {
-    bpmBuffer[i] = 0;
-  }
-
-  Serial.println("=== Système ECG initialisé ===");
-}
-
-....
-
 // ========== LOOP PRINCIPAL ==========
 void loop()
-{
-  if (!mqtt_client.connected())
-  {
-    connectToMQTTBroker();
-  }
-  mqtt_client.loop();
 
-  unsigned long currentTime = millis();
+  ....
 
-  // MAX30102 - Publication toutes les 10 secondes
-  if (currentTime - lastPublishTime >= 2000)
-  {
-    MAX30102.getHeartbeatSPO2();
-    String message;
-
-    Serial.print("heart rate is : ");
-    Serial.print(MAX30102._sHeartbeatSPO2.Heartbeat);
-    Serial.println("Times/min");
-    message = String(MAX30102._sHeartbeatSPO2.Heartbeat);
-    mqtt_client.publish(mqtt_heartbeat, message.c_str());
-
-    lastPublishTime = currentTime;
-  }
-
-  // ========== TRAITEMENT ECG AMÉLIORÉ ==========
+  // ========== TRAITEMENT ECG ==========
   processECG();
 
   // Message de debug toutes les 10s
@@ -1095,7 +995,100 @@ void loop()
 
 </details>
 
-// maitre le code avec un menu déroulant.
+De plus, nous avons fait le choix de faire la moyenne des 5 dernières valeur pour chaque capteur a un endroit différent. En effet, affin d'observer quelle solution était la plus obtimal nous avaons développer ces 2 fonction à des endroit différent (code / node-red) en fonction d'un capteru. Le capteur SPO2-BPM possede le calcule de ça moyenne dans le node-red tandis que le calcule de la moyenne du capteur ECG-BPM se situe directement dans le code. Ce calcule est fait grace au code suivant : 
+
+<details>
+<summary>Afficher le code</summary>
+
+<pre style="max-height:200px; overflow:auto;">
+<code>
+........
+
+int calculateAverageBPM(int newBPM)
+{
+  // Ignorer les valeurs aberrantes
+  if (newBPM < 30 || newBPM > 200)
+  {
+    return currentBPM; // Garder la valeur précédente
+  }
+
+  // Ajouter au buffer
+  if (bpmCount < BPM_BUFFER_SIZE)
+  {
+    bpmSum += newBPM;
+    bpmBuffer[bpmBufferIndex] = newBPM;
+    bpmCount++;
+  }
+  else
+  {
+    bpmSum = bpmSum - bpmBuffer[bpmBufferIndex] + newBPM;
+    bpmBuffer[bpmBufferIndex] = newBPM;
+  }
+
+  bpmBufferIndex = (bpmBufferIndex + 1) % BPM_BUFFER_SIZE;
+  return bpmSum / bpmCount;
+}
+
+</code>
+</pre>
+
+</details>
+
+
+En parallele, node-red envoie un signal afin que le code allume des led. Dans notre code nous gérons cela grace a la fonction "mqttCallback(...) que nous pouvons retrouver ci dessous : 
+<details>
+<summary>Afficher le code</summary>
+
+<pre style="max-height:200px; overflow:auto;">
+<code>
+........
+
+void mqttCallback(char *topic, byte *payload, unsigned int length)
+{
+  Serial.print("Message received on topic: ");
+  Serial.println(topic);
+  Serial.print("Message:");
+  String messageTemp;
+  for (int i = 0; i < length; i++)
+  {
+    messageTemp += (char)payload[i];
+  }
+  Serial.println(messageTemp);
+  Serial.println("-----------------------");
+
+  if (String(topic) == String(mqtt_led))
+  {
+    if (messageTemp == "green")
+    {
+      digitalWrite(greenLedPin, HIGH);
+      digitalWrite(yellowLedPin, LOW);
+      digitalWrite(redLedPin, LOW);
+    }
+    else if (messageTemp == "yellow")
+    {
+      digitalWrite(yellowLedPin, HIGH);
+      digitalWrite(greenLedPin, LOW);
+      digitalWrite(redLedPin, LOW);
+    }
+    else if (messageTemp == "red")
+    {
+      digitalWrite(redLedPin, HIGH);
+      digitalWrite(greenLedPin, LOW);
+      digitalWrite(yellowLedPin, LOW);
+    }
+    else if (messageTemp == "none")
+    {
+      digitalWrite(yellowLedPin, LOW);
+      digitalWrite(greenLedPin, LOW);
+      digitalWrite(redLedPin, LOW);
+    }
+  }
+}
+.....
+</code>
+</pre>
+
+</details>
 
 ## Démo en vidéo
 
