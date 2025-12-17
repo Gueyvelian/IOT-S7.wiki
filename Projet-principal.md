@@ -1020,7 +1020,26 @@ void processECG()
 
 </details>
 
-La ligne précise qui permet la transformation de Hertz en bpm est:
+* Cette fonction va lire une valeur analogique du capteur ECG via la broche ecgPin avec :
+
+````html
+int ecgRaw = analogRead(ecgPin);
+````
+C’est un signal brut, valeur entre 0 et 1023, échantillonné à 100 Hz (ecgSampleInterval = 10 ms).
+
+* Ce signal est ensuite filtré par la fonction :
+
+````html
+ecgFiltered = filterECGSignal(ecgRaw);
+````
+
+* La fréquence cardiaque (BPM) est calculée dans processECG() en détectant les pics du signal filtré et en mesurant le temps entre deux battements :
+
+````html
+int instantBPM = 60000 / timeSinceLastBeat;
+````
+
+* La ligne précise qui permet la transformation de Hertz en bpm est:
 
 ````html
 int instantBPM = 60000 / timeSinceLastBeat;
