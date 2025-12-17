@@ -1,6 +1,6 @@
 # Rendu du TP IOT avec le Home trainer
 
-## Contenue des composent générique: introduction
+## Contenue des composant générique: introduction
 
 Dans ce TP, nous avons utilisé un oxymètre de pouls/capteur cardiaque et un capteur cardiaque (ECG). A l'aide de node-RED et de MQTT nous avons pu créer un dashbord qui nous permets de mieux visualiser les résultats obtenus de ces 2 capteurs. Grâce à cela, nous avons pu les comparer.
 
