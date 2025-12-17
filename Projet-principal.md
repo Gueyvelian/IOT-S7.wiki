@@ -28,14 +28,11 @@ mqtt_client.subscribe(mqtt_led);
 ````
  Ainsi, il reçoit le message « red », « yellow» ou "green" pour allumer ou éteindre les LEDs concerné.
 
-* L’SPO2-BPM publie les BPM/min sur le sujet :
+* L’SPO2-BPM et l'ECG-BPM publient les BPM/min sur deux sujet distinct :
 ````html
 *mqtt_heartbeat = "homeTrainerCastres/Group1-B/Heartbeat";
-```` 
-Et l'ECG-BPM publie les BPM/min sur le sujet:
-````html
 *mqtt_ecg = "homeTrainerCastres/Group1-B/ECG"; // BPM
-````
+```` 
 L’application Node-RED est abonnée à ces sujets. Ainsi, il reçoit des relevés de BPM qui sont affichés sur un tableau et deux jaugeurs.
 
 ## Prérequis
