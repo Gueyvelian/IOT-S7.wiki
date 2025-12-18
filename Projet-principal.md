@@ -66,7 +66,7 @@ Ci-dessous, nous pouvons voir les montages intermédiaires des branchements des 
 
 <div style="display: flex; gap: 10px;">
   <img src="https://github.com/user-attachments/assets/558ed3d5-94ce-4c3a-ad08-146d26d8c707" alt="Image 1" width="420">
-  <img src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" alt="Image 2" width="450">
+  <img src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" alt="Image 2" width="460">
 </div>
 
 Le schéma regroupé de ces deux derniers est :
