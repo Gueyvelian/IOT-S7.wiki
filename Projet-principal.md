@@ -142,8 +142,8 @@ Les branchements avec l'arduino :
 ## Les branchements des composants de santé
 
 <div style="display: flex; gap: 10px;">
-  <img src="https://github.com/user-attachments/assets/c1db3c9b-6ee1-4f72-a305-6169fe17375a" alt="Image 1" width="390">
-  <img src="https://github.com/user-attachments/assets/24208ad9-986c-49b1-b39e-ddd62fbd2ed3" alt="Image 2" width="470">
+  <img src="https://github.com/user-attachments/assets/24208ad9-986c-49b1-b39e-ddd62fbd2ed3" alt="Image 1" width="390">
+  <img src="https://github.com/user-attachments/assets/c1db3c9b-6ee1-4f72-a305-6169fe17375a" alt="Image 2" width="470">
 </div>
 
 ## Schéma récapitulatif
