@@ -143,8 +143,8 @@ Les branchements avec l'arduino :
 
 Tout d'abord nous pouvons voir le schéma récapitulatif des capteurs de santé puis le schéma du montage final (visible aussi dans la partie aperçu):
 <div style="display: flex; gap: 10px;">
-  <img src="https://github.com/user-attachments/assets/24208ad9-986c-49b1-b39e-ddd62fbd2ed3" alt="Image 1" width="400">
-  <img src="https://github.com/user-attachments/assets/3f05ac3f-6fd6-4284-a913-fbce483e25b0" alt="Image 2" width="430">
+  <img src="https://github.com/user-attachments/assets/24208ad9-986c-49b1-b39e-ddd62fbd2ed3" alt="Image 1" width="390">
+  <img src="https://github.com/user-attachments/assets/3f05ac3f-6fd6-4284-a913-fbce483e25b0" alt="Image 2" width="440">
 </div>
 
 ## Les branchements des composants de santé
