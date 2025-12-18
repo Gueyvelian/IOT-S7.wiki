@@ -2,7 +2,7 @@
 
 ## Contenue des composants génériques: introduction
 
-Dans ce TP, nous avons utilisé un oxymètre de pouls/capteur cardiaque et un capteur cardiaque (ECG). A l'aide de node-RED et de MQTT nous avons pu créer un dashbord qui nous permets de mieux visualiser les résultats obtenus de ces 2 capteurs. Grâce à cela, nous avons pu les comparer.
+Dans ce TP, nous avons utilisé un oxymètre de pouls/capteur cardiaque et un capteur cardiaque (ECG). A l'aide de Node-RED et de MQTT nous avons pu créer un dashboard qui nous permet de mieux visualiser les résultats obtenus de ces 2 capteurs. Grâce à cela, nous avons pu les comparer.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/de081173-4b2c-4e80-9f98-77b4f9ac17e7" alt="Image centrée">
@@ -10,7 +10,7 @@ Dans ce TP, nous avons utilisé un oxymètre de pouls/capteur cardiaque et un ca
 
 ## Aperçu: 
 
-Grâce à l'existence d'une application Node-RED qui contrôle les sorties des led et reçoit les lectures des capteurs de l’cardiaque/ECG/bouton via le protocole de communication MQTT. L’application Node-RED fonctionne sur un Raspberry Pi.
+Grâce à l'application Node-RED, il est possible de contrôler les sorties des LED et de recevoir les lectures des capteurs cardiaques, d'ECG et de pression en communiquant avec un broker MQTT. L’application Node-RED fonctionne sur PC et permet principalement la communication avec les adresses de broker MQTT.
 
 Ci-dessous, nous pouvons retrouver un schéma nous montrant le montage descriptif de ce projet :
 
@@ -18,17 +18,17 @@ Ci-dessous, nous pouvons retrouver un schéma nous montrant le montage descripti
   <img src="https://github.com/user-attachments/assets/ee02bdbb-6d6e-40dc-860e-0a163eade913" alt="Image centrée">
 </p>
 
-* L’application Node-RED publie des messages (« red », « yellow» ou "green") dans le sujet : 
+* L’application Node-RED publie des messages (« red », « yellow » ou « green ») dans le sujet : 
 ```` html
 *mqtt_led = "homeTrainerCastres/Group1-B/led" 
 ````
-Comme nous avons l'abonnement : 
+Comme nous avons l'abonnement au topic suivant : 
 ````html
 mqtt_client.subscribe(mqtt_led);
 ````
- Ainsi, il reçoit le message « red », « yellow» ou "green" pour allumer ou éteindre les LEDs concerné.
+ Ainsi, il reçoit le message « red », « yellow » ou « green » pour allumer ou éteindre les LEDs concerné.
 
-* L’SPO2-BPM et l'ECG-BPM publient les BPM/min sur deux sujet distinct :
+* L’SPO2-BPM et l'ECG-BPM publient les BPM/min sur deux topics distinct :
 ````html
 *mqtt_heartbeat = "homeTrainerCastres/Group1-B/Heartbeat";
 *mqtt_ecg = "homeTrainerCastres/Group1-B/ECG"; // BPM
@@ -37,7 +37,7 @@ L’application Node-RED est abonnée à ces sujets. Ainsi, il reçoit des relev
 
 ## Prérequis
 
-Afin de réaliser se projet, il est nécessaire d'installer node-RED, mqqt broker ... Pour cela vous pouvez retrouver ci-dessous les liens affin de procéder a leurs installations.
+Afin de réaliser ce projet, il est nécessaire d'installer node-RED, mqqt broker ... Pour cela vous pouvez retrouver ci-dessous les liens affin de procéder a leurs installations.
 
 * Vous devriez connaître le Raspberry Pi – [lisez Commencer avec le Raspberry Pi](https://randomnerdtutorials.com/getting-started-with-raspberry-pi/).
 * Vous devriez avoir le système d’exploitation Raspbian installé dans votre Raspberry Pi – [lisez Installer Raspbian Lite, Activer et se connecter avec SSH](https://randomnerdtutorials.com/installing-raspbian-lite-enabling-and-connecting-with-ssh/).
@@ -61,7 +61,7 @@ Si vous aimez la domotique et souhaitez en savoir plus sur Node-RED, Raspberry P
   <img src="https://github.com/user-attachments/assets/95106f74-9457-4285-b500-13f4884f8348" alt="Image centrée">
 </p>
 
-Nous avons fait le choix d'ajouter des leds pour un suivi des informations cardiaque plus simples, pédagogique et parlant. En effet, lorsque les battements du cœur sont entre inférieurs à 85, la led vert est allumé. Si le battement est entre 85 et 120, la led jaune s'allume. Si le battement du cœur est supérieur à 120 bpm, la led rouge s'allume.
+Nous avons fait le choix d'ajouter des leds pour un suivi des informations cardiaque plus simples, pédagogique et parlant. En effet, lorsque les battements de coeur par minutes sont inférieurs à 85, la led vert est allumé. Si le bpm est entre 85 et 120, la led jaune s'allume et si le bpm est supérieur à 120 bpm, la led rouge s'allume.
 Ci-dessous, nous pouvons voir les montages intermédiaires des branchements des leds/bouton sur l'arduino : 
 
 <div style="display: flex; gap: 10px;">
@@ -69,7 +69,7 @@ Ci-dessous, nous pouvons voir les montages intermédiaires des branchements des 
   <img src="https://github.com/user-attachments/assets/0b288bc0-7de9-44a8-8881-a383ae6df3e3" alt="Image 2" width="460">
 </div>
 
-Le schéma regroupé de ces deux derniers est :
+Le schéma regroupé de ces deux derniers est le suivant :
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/0051223d-bdcf-4279-8ab0-3f53d48f3d78" alt="Image centrée">
@@ -77,7 +77,7 @@ Le schéma regroupé de ces deux derniers est :
 
 ## Présentation du capteur de SPO2-BPM (Gravity Heart rate and Oximeter Sensor V1.0.0 DFROBOT)
 
-Ce capteur nous fournit une donnée sur la SPO2, c'est-à-dire la proportion de 02 présente dans le sang ainsi que le rythme cardiaque.
+Ce capteur nous fournit une donnée sur la SPO2, c'est-à-dire la saturation du sang en oxygène ainsi que le rythme cardiaque.
 Le composant sans les branchements est le suivant :
 
 <p align="center">
@@ -86,14 +86,12 @@ Le composant sans les branchements est le suivant :
 
 ### Schéma
 
-Afin de le connecter à l’Arduino, il a fallu le brancher à ce dernier. 
-Le composant et ses branchements :
-
+Les branchements nécessaires entre le composant et l'Arduino sont les suivants : 
 <p align="center">
   <img src="https://dfimg.dfrobot.com/enshop/image/data/SEN0518/Connection-Diagram-w-Arduino_0x0.png.webp" alt="Image centrée">
 </p>
 
-Par conséquent:
+Les correspondances sont les suivantes :
 
 * Board Label | Arduino Connection
 * D/T         | SDA
@@ -109,15 +107,15 @@ Par conséquent:
 
 ## Présentation du capteur cardiaque (ECG-BPM)
 
-Le capteur ECG transmet des Hertz à l'Arduino, il permet plusieurs choses. Il permet principalement de tracer une courbe d'un électrocardiogramme, mais nous pouvons extraire de ce dernier les bpm/min.
+Le capteur ECG transmet ses données captées en Hertz à l'Arduino. L'ECG nous permet plusieurs choses, principalement de tracer une courbe d'électrocardiogramme, mais nous pouvons extraire de ce dernier les bpm/min.
 
 <p align="center">
   <img src="https://www.dhm-online.com/4841737-large_default/sparkfun-single-lead-heart-rate-monitor-ad8232.jpg" alt="Image centrée">
 </p>
 
 ### Schéma
-Afin de le connecter à l’Arduino, il a fallu le brancher à ce dernier. 
-Le composant et ses branchements :
+
+Les branchements nécessaires entre le composant et l'Arduino sont les suivants : 
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/2651e635-887e-40f7-8b34-16f8dbff861c" alt="Image centrée">
@@ -163,14 +161,14 @@ Tout d'abord, nous créons un sujet :
 const char *mqtt_heartbeat = "homeTrainerCastres/Group1-B/Heartbeat";
 ````
 
-Grâce à la commande suivante, nous pouvons nous abonner à un sujet. C'est essentiel afin de communiquer avec le node-red.
+Grâce à la commande suivante, nous pouvons nous abonner à un sujet. C'est essentiel afin de communiquer avec node-red.
 
 ````html
 mqtt_client.subscribe(mqtt_heartbeat);
 ````
 ### Publication des messages MQTT
 
-Grâce à la ligne suivante, le message est envoyé au node-red qui permets à son tour d'envoyer un signal.
+Grâce à la ligne suivante, le message est envoyé a node-red qui permets à son tour d'envoyer un signal.
 
 ````html
 ...
@@ -197,8 +195,8 @@ En effet, grâce aux lignes suivantes, nous pouvons récupérer un signal envoy�
 
 ### Les diverses transformation et filtres du signal
 
-Dans le node-red, nous récupérons les donné du capteur ECG et du capteur SPO2-BPM. Grâce à c'est donné, nous pouvons faire différentes actions. 
-Afin de pouvoir exploiter les données et les comparer, nous avons fait le choix de "lissé" les résultats. Pour cela, nous avons fait une moyenne des 5 dernières valeurs transmises que nous stockons dans un tableau. Au fur et à mesure du temps, la moyenne se met à jour en remplacent la dernière valeur de la moyenne par la nouvelle valeur reçue. Le tableau ce mets alors à jour et la nouvelle moyenne est calculé. Cette moyenne est faite dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG, mais dans le code directement. Nous avons décidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions, mais aussi afin de voir l'efficacité de node-RED dans c'est cas là. La fonction dans node-RED est :
+Dans node-red, nous récupérons les données du capteur ECG et du capteur SPO2-BPM. Grâce à ces données, nous pouvons faire différentes actions. 
+Afin de pouvoir exploiter les données et les comparer, nous avons fait le choix de "lisser" les résultats. Pour cela, nous avons fait une moyenne des 5 dernières valeurs transmises que nous stockons dans un tableau. Au fur et à mesure du temps, la moyenne se met à jour en remplaçant la dernière valeur de la moyenne par la nouvelle valeur reçue. Le tableau se met alors à jour et la nouvelle moyenne est calculée. Cette moyenne est faite dans le node-RED que pour le capteur de pouls. Nous faisons la même moyenne pour le capteur ECG, mais dans le code directement. Nous avons décidé de faire la fonction de part et d'autre afin de comparer la complexité de mise en place des deux solutions, mais aussi afin d'étudier l'efficacité de node-RED dans ces cas-là. La fonction dans node-RED est la suivante :
 
 <details>
 <summary>Afficher le code</summary>
@@ -277,7 +275,7 @@ if(msg.payload < 49)
     return msg;
 }
 ````
-Avec ce système, nous avons affiché des "jauges" (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-140 bpm) et le rouge (140 bpm et plus). 
+Avec ce système, nous avons affiché des jauges (pour chaque capteur) qui nous permettent de suivre le rythme cardiaque mesuré. Nous avons fait le choix de mettre un code couleur afin que la jauge soit plus parlante pour l'utilisateur. Par conséquent, nous avons 4 couleurs, le noir (0-50 bpm), le vert (50-85 bpm), le jaune (85-140 bpm) et le rouge (140 bpm et plus). 
 Node-RED gère l'activation de ces leds. En effet, quand la valeur de la moyenne du bpm/min est dans le vert de la jauge du capteur de pouls, nod-RED envoie comme message "vert" à arduino. Il en est de même pour la led jaune et la rouge. Lorsque la jauge indique une valeur se situant dans le jaune, il renvoie "jaune" et lorsqu'elle est dans le rouge, il renvoie "rouge". 
 
 ````html
@@ -305,13 +303,13 @@ msg.payload = ledToLight;
 
 return msg;
 ````
-Sur le board cela nous affiche ceci : 
+Sur le dashboard nous obtenons l'affichage suivant : 
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/64b66d22-5ca5-4bea-9dc2-a2b13213449a" alt="Image centrée">
 </p>
 
-Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fourni par les deux capteurs. Grâce à cela, nous avons pu comparer la performance et les différences d'utilisation des deux capteurs.
+Une courbe est aussi disponible. Cette dernière nous permet de comparer les donner fournies par les deux capteurs. Grâce à cela, nous avons pu comparer la performance et les différences d'utilisation des deux capteurs.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fa9bf4b6-7ea7-4265-8b06-ae87d78953da" alt="Image centrée">
@@ -330,14 +328,13 @@ return msg;
 
 ### Import de notre node-RED
 
-Avant de créer le flow, vous devez avoir installé dans votre Raspberry Pi :
+Avant de créer le flow, nous avons installé dans notre Raspberry Pi :
 
 * [Node-RED](https://randomnerdtutorials.com/getting-started-with-node-red-on-raspberry-pi/)
 * [Tableau de bord Node-RED](https://randomnerdtutorials.com/getting-started-with-node-red-dashboard/)
 * [Courtier Mosquitto](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/)
 
-Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https://github.com/Gueyvelian/IOT-S7.git) et copiez le code fourni ou copier-coller le code ci-dessous :
-
+Ensuite, nous avons importé le flux Node-RED fourni. 
 <details>
 <summary>Afficher le code</summary>
 
@@ -867,33 +864,31 @@ Ensuite, importez le flux Node-RED fourni. Allez dans le [dépôt GitHub](https:
 </details>
 
 
-Ensuite, dans la fenêtre Node-RED, en haut à droite, sélectionnez le menu, puis allez dans Importer > presse-papiers.
+Ensuite, dans la fenêtre Node-RED, en haut à droite, nous sélectionons le menu, puis allons dans Importer > presse-papiers.
 
 <img width="523" height="291" alt="image" src="https://github.com/user-attachments/assets/24d7d0ab-5032-4442-a20b-9f5955b345d9" />
 
-Ensuite, collez le code fourni et cliquez sur Importer.
+Ensuite, nous collons le code fourni et cliquons sur Importer.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/9203fa06-8302-4a43-8ab1-414e1ba99906" alt="Image centrée">
 </p>
 
-Les nœuds suivants doivent se charger :
+Les nœuds suivants se chargent :
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/acc19a93-2ba0-4e32-bf4d-439149822273" alt="Image centrée">
 </p>
 
-Après avoir effectué des modifications, cliquez sur le bouton Déployer pour enregistrer toutes les modifications.
+Après avoir effectué des modifications, nous cliquons sur le bouton Déployer pour enregistrer toutes les modifications.
 
 <img width="138" height="40" alt="image" src="https://github.com/user-attachments/assets/1ec76040-f5c7-4abe-b44f-3e49f9865466" />
-
-Maintenant, votre application Node-RED est prête. Pour accéder à l’interface Node-RED et voir à quoi ressemble votre application, accédez à n’importe quel navigateur de votre réseau local et tapez :
-
+Notre application Node-RED est prête. 
 ````html
 http://Your_RPi_IP_address:1880/ui
 ````
 
-Dans la fenêtre qui s'ouvre, vous pouvez voir le graphe ainsi que les 2 jauges. Comme suit :
+Dans la fenêtre qui s'ouvre, vous pouvez voir le graphe ainsi que les 2 jauges comme suit :
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a55258f2-800a-49ac-9037-e46a72ef2831" alt="Image centrée">
@@ -902,7 +897,7 @@ Dans la fenêtre qui s'ouvre, vous pouvez voir le graphe ainsi que les 2 jauges.
 ## Explication de portion de code
 
 ### Retraiter des données avant l'envoi
-Avant de publier les messages, nous sommes obligés de retraitée certaine donnée. Pour le capteur SPO2-BPM, il n'y a pas de traitement supplémentaire. 
+Avant de publier les messages, nous sommes obligés de retraiter certaines données. Pour le capteur SPO2-BPM, il n'y a pas de traitement supplémentaire. 
 En effet, le signal BPM provenant du capteur SPO2-BPM est récupéré dans la boucle loop() avec cette ligne :
 
 ````html
@@ -915,7 +910,7 @@ Cette fonction lit les données du capteur et met à jour la structure interne _
 MAX30102._sHeartbeatSPO2.Heartbeat
 ````
 
-Pour le capteur ECG-BPM, nous sommes obligés de retraité les données. En effet, nous recevons des Hertz de ce capteur et non des BPM/min. Afin de recevoir une valeur que nous pouvons comparer avec le premier capteur, il faut faire une conversion avant d'envoyer la valeur dans node-red. Pour cela, nous avons les fonctions suivantes :
+Pour le capteur ECG-BPM, nous sommes obligés de retraiter les données. En effet, nous recevons des données Hertz de ce capteur et non des BPM/min. Afin de recevoir une valeur que nous pouvons comparer avec le premier capteur, il faut faire une conversion avant d'envoyer la valeur dans node-red. Pour cela, nous avons les fonctions suivantes :
 
 
 <details>
@@ -1067,11 +1062,11 @@ timeSinceLastBeat = temps entre deux pics ECG (en millisecondes)
 ````
 On a, 60 000 ms = 1 minute
 Donc : BPM = 60 000 / période (ms)
-Grace à ça nous faisons la conversion fréquence → BPM. Ensuite, calculateAverageBPM() stabilise la valeur en faisant la moyenne.
+Grâce à ça, nous faisons la conversion fréquence → BPM. Ensuite, calculateAverageBPM() stabilise la valeur en faisant la moyenne.
 
 ### Faire la moyenne des valeurs transmise par le capteur ECG-BPM
 
-Nous avons fait le choix de faire la moyenne des 5 dernières valeurs pour chaque capteur à un endroit différent. En effet, afin d'observer quelle solution était la plus optimale, nous avons développé ces 2 fonctions à des endroits différents (code / node-red) en fonction d'un capteur. Le capteur SPO2-BPM possède le calcul de ça moyenne dans le node-red, tandis que le calcul de la moyenne du capteur ECG-BPM se situe directement dans le code. Ce calcul est fait grâce au code suivant : 
+Nous avons fait le choix de faire la moyenne des 5 dernières valeurs pour chaque capteur à un endroit différent. En effet, afin d'observer quelle solution était la plus optimale, nous avons développé ces 2 fonctions à des endroits différents (code arduino / node-red) en fonction d'un capteur. Le capteur SPO2-BPM possède le calcul de ça moyenne dans le node-red, tandis que le calcul de la moyenne du capteur ECG-BPM se situe directement dans le code. Ce calcul est fait grâce au code suivant : 
 
 <details>
 <summary>Afficher le code</summary>
@@ -1136,7 +1131,7 @@ if (newBPM < 30 || newBPM > 200)
 }
 ````
 
-Puis la fonction va stocker dans un buffer circulaire les 5 dernières valeurs :
+Puis la fonction va stocker dans un buffer les 5 dernières valeurs :
 
 ````html
 const int BPM_BUFFER_SIZE = 5;
@@ -1149,7 +1144,7 @@ Puis va calculer la moyenne glissante grace à cette ligne :
 return bpmSum / bpmCount;
 ````
 
-Pour résumé, la fonction de moyenne pour le capteur ECG "calculateAverageBPM" prend des BPM instantanés, élimine les valeurs aberrantes et calcule une moyenne glissante sur les derniers battements.
+Pour résumer, la fonction de moyenne pour le capteur ECG "calculateAverageBPM" prend des BPM instantanés, élimine les valeurs aberrantes et calcule une moyenne glissante sur les derniers battements.
 
 ### Gestion des leds
 
@@ -1214,7 +1209,7 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
 
 </details>
 
-Nous pouvons voir que tout les bloc de condition des leds fonctionnent sur le meme pricipe. En effet, si on prends un bpm à 75, node-red envoie le message "green". Nous retrouvons ce message stocké dans la variable "messageTemp". Dans se cas la, la led verte s'allume est les deux autre sont éteainte. Si la valleur de "messageTemp" change, alors la couleur de la led sera celle de la led appeler et les autre seront éteintes. 
+Nous pouvons voir que tous les blocs de condition des leds fonctionnent sur le même principe. En effet, si on prend un bpm à 75, node-red envoie le message "green". Nous retrouvons ce message stocké dans la variable "messageTemp". Dans ce cas là, la led verte s'allume est les deux autres sont éteintes. Si la valeur de "messageTemp" change, alors la couleur de la led sera celle de la led appelée et les autre seront éteintes. 
 
 ````html
 if (messageTemp == "green")
@@ -1225,11 +1220,11 @@ if (messageTemp == "green")
     }
 ````
 
-Si la valeur des bpm est 0, aucune leds est allumé car le message transmis par node-red est none.
+Si la valeur des bpm est 0, aucune leds n'est allumée car le message transmis par node-red est "none".
 
 ## Démo en vidéo
 
-Une démonstration en vidéos est disponible si besoin. Dessus, nous pouvons voir l'utilisation des capteurs qui interagissent avec le Node-red et inversement. Nous voyons aussi le fonctionnement du bouton et son utilité dans ce montage.
+Une démonstration en vidéo est disponible si besoin. Dessus, nous pouvons voir l'utilisation des capteurs qui interagissent avec Node-red et inversement. Nous voyons aussi le fonctionnement du bouton et son utilité dans ce montage.
 
 
 
