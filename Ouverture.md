@@ -13,4 +13,8 @@ Pour le capteur ECG-BPM, son utilisation est plus complexe. En effet, comme vu a
   <img src="https://github.com/user-attachments/assets/98d5daa5-c505-4dbd-89b2-9b3ed22b7f16" alt="Image centrée">
 </p>
 
-De plus, les patchs ont tendance à ne plus adhérer au bout de 5 utilisations ce qui rend son utilisation plus complexe que le SPO2/BPM. Afin de pouvoir utilisé ce dernier de manière simplifié, il serait intéressant de voir si nous ne pouvons pas avoir un système à installer aux poignets. Comme cela : 
+De plus, les patchs ont tendance à ne plus adhérer au bout de 5 utilisations ce qui rend son utilisation plus complexe que le SPO2/BPM. Afin de pouvoir utilisé ce dernier de manière simplifié, il serait intéressant de voir si nous ne pouvons pas utiliser un système se fixant différemment. Comme cela : 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ca2ead15-242b-43f7-bdf4-dbe8806842f7" alt="Image centrée">
+</p>
