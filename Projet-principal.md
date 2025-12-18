@@ -143,14 +143,14 @@ Les branchements avec l'arduino :
 
 <div style="display: flex; gap: 10px;">
   <img src="https://github.com/user-attachments/assets/24208ad9-986c-49b1-b39e-ddd62fbd2ed3" alt="Image 1" width="500">
-  <img src="https://github.com/user-attachments/assets/c1db3c9b-6ee1-4f72-a305-6169fe17375a" alt="Image 2" width="300">
+  <img src="https://github.com/user-attachments/assets/c1db3c9b-6ee1-4f72-a305-6169fe17375a" alt="Image 2" width="320">
 </div>
 
 ## Schéma récapitulatif
 
 <div style="display: flex; gap: 10px;">
   <img src="https://github.com/user-attachments/assets/3f05ac3f-6fd6-4284-a913-fbce483e25b0" alt="Image 1" width="390">
-  <img src="https://github.com/user-attachments/assets/fa413bef-18ab-4287-956a-087b1fd7f8d9" alt="Image 2" width="475">
+  <img src="https://github.com/user-attachments/assets/fa413bef-18ab-4287-956a-087b1fd7f8d9" alt="Image 2" width="485">
 </div>
 
 ## MQTT
