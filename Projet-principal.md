@@ -147,7 +147,9 @@ Les branchements avec l'arduino :
 
 ## Schéma du montage final 
 
-// schéma du montage final
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fd4e1ce1-b1b2-42bc-9f1f-509beb19d7be" alt="Image centrée">
+</p>
 
 ## MQTT
 
