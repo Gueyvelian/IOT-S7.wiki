@@ -1,4 +1,4 @@
-# Rendu du TP IOT
+# Utilisé des capteur cardiaque grâce à MQTT - Arduino UNO - Node-red
 
 ## Contenue des composant générique: introduction
 
