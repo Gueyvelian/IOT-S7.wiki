@@ -139,6 +139,14 @@ Les branchements avec l'arduino :
 
 [La documentation du capteur présenté ci-dessus](https://learn.sparkfun.com/tutorials/ad8232-heart-rate-monitor-hookup-guide/all)
 
+## Schéma récapitulatif
+
+Tout d'abord nous pouvons voir le schéma récapitulatif des capteurs de santé puis le schéma du montage final (visible aussi dans la partie aperçu):
+<div style="display: flex; gap: 10px;">
+  <img src="https://github.com/user-attachments/assets/24208ad9-986c-49b1-b39e-ddd62fbd2ed3" alt="Image 1" width="420">
+  <img src="https://github.com/user-attachments/assets/3f05ac3f-6fd6-4284-a913-fbce483e25b0" alt="Image 2" width="420">
+</div>
+
 ## Les branchements des composants de santé
 
 <p align="center">
