@@ -133,7 +133,7 @@ Le composant et ses branchements :
 
 Les branchements avec l'arduino :
 <div style="display: flex; gap: 10px;">
-  <img src="https://github.com/user-attachments/assets/3860159a-3333-4e5c-bb82-793d07e9ef15" alt="Image 1" width="450">
+  <img src="https://github.com/user-attachments/assets/3860159a-3333-4e5c-bb82-793d07e9ef15" alt="Image 1" width="420">
   <img src="https://github.com/user-attachments/assets/e4d6c142-c93e-4ac1-a8be-9d88e58d854d" alt="Image 2" width="420">
 </div>
 
@@ -1149,7 +1149,7 @@ Pour résumé, la fonction de moyenne pour le capteur ECG "calculateAverageBPM" 
 
 ### Gestion des leds
 
-Node-red envoie un signal afin que le code allume des leds. Dans notre code, nous gérons cela grâce à la fonction "mqttCallback(...) que nous pouvons retrouver ci-dessous : 
+Node-red envoie un signal afin que le code allume des leds. Dans notre code, nous gérons cela grâce à la fonction "mqttCallback(...)" que nous pouvons retrouver ci-dessous : 
 <details>
 <summary>Afficher le code</summary>
 
