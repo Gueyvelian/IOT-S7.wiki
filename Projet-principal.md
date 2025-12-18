@@ -1,4 +1,4 @@
-# Utilisé des capteur cardiaque grâce à MQTT - Arduino UNO - Node-red
+# Utiliser des capteurs cardiaques grâce à MQTT - Arduino UNO - Node-red
 
 ## Contenue des composant générique: introduction
 
