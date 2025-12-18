@@ -1225,12 +1225,7 @@ Si la valeur des bpm est 0, aucune leds est allumé car le message transmis par 
 
 ## Démo en vidéo
 
-<figure class="video_container">
- <video CONTROLS="true" Allowfullscreen="true">
- <source src="">
- </vidéo>
-</figure>
-`
+Une démonstration en vidéos est disponible si besoin. Dessus, nous pouvons voir l'utilisation des capteurs qui interagissent avec le Node-red et inversement. Nous voyons aussi le fonctionnement du bouton et son utilité dans ce montage.
 
 
 
