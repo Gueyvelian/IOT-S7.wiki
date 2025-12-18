@@ -1,4 +1,4 @@
-# Rendu du TP IOT avec le Home trainer
+# Rendu du TP IOT
 
 ## Contenue des composant générique: introduction
 
